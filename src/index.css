@@ -1057,22 +1057,6 @@
     animation-delay: calc(var(--d, 0) * 110ms + 80ms);
   }
 
-  /* Franja de 4 datos del inicio, separados por líneas finas. */
-  .hero-stats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: 1px solid rgb(var(--text) / 0.14);
-  }
-  .hero-stats > div {
-    padding: var(--s-5) var(--s-4) var(--s-5) 0;
-    border-bottom: 1px solid rgb(var(--text) / 0.14);
-  }
-  .hero-stats > div:nth-child(2n) { padding-left: var(--s-4); border-left: 1px solid rgb(var(--text) / 0.14); }
-  @media (min-width: 900px) {
-    .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .hero-stats > div { border-bottom: 0; padding-left: var(--s-5); border-left: 1px solid rgb(var(--text) / 0.14); }
-    .hero-stats > div:first-child { padding-left: 0; border-left: 0; }
-  }
 
   /* Lamparita ASCII: solo cambia el tamaño. El font-size sale del ancho
      disponible (50 columnas de ~0.62em) para que se vea entera en celular sin
