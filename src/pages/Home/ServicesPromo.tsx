@@ -2,7 +2,7 @@ import React from 'react';
 import AppLink from '../../components/ui/AppLink';
 import Reveal from '../../components/ui/Reveal';
 import { buttonClasses } from '../../components/ui/Button';
-import { SECTION_LABELS, SERVICES_PROMO } from '../../constants/home';
+import { SERVICES_PROMO } from '../../constants/home';
 import { whatsappUrl } from '../../constants/contact';
 import { resolveNav } from '../../routes';
 
@@ -24,7 +24,6 @@ const ServicesPromo: React.FC = () => {
               className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(500px_260px_at_85%_0%,rgb(255_255_255/0.22),transparent_70%)]"
             />
             <div className="max-w-[1000px]">
-              <p className="eyebrow !text-accent-ink">{SECTION_LABELS.services}</p>
               <h2 className="title-section text-accent-ink">
                 {SERVICES_PROMO.title}
               </h2>

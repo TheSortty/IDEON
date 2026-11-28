@@ -1,7 +1,7 @@
 import React from 'react';
 import Reveal from '../../components/ui/Reveal';
 import GlowCard from '../../components/ui/GlowCard';
-import { ADVANTAGES, SECTION_LABELS, type AdvantageIcon } from '../../constants/home';
+import { ADVANTAGES, type AdvantageIcon } from '../../constants/home';
 
 const iconProps = {
   width: 24,
@@ -57,7 +57,6 @@ const AdvantagesSection: React.FC = () => {
       <div className="container-site">
         <Reveal className="section-head">
           <div>
-            <p className="eyebrow !text-brand-primary">{SECTION_LABELS.advantages}</p>
             <h2 className="title-section text-brand-text-primary">
               {before}
               <span className="text-gradient">{first}</span>

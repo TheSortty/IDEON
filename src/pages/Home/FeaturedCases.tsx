@@ -3,7 +3,7 @@ import AppLink from '../../components/ui/AppLink';
 import Button from '../../components/ui/Button';
 import Icon from '../../components/ui/Icon';
 import Reveal from '../../components/ui/Reveal';
-import { CASES, SECTION_LABELS, type FeaturedCase } from '../../constants/home';
+import { CASES, type FeaturedCase } from '../../constants/home';
 import { NAV_ITEMS } from '../../constants/navigation';
 import { isLivePath, resolveNav } from '../../routes';
 import { usePointerGlow } from '../../hooks/usePointerGlow';
@@ -95,7 +95,6 @@ const FeaturedCases: React.FC = () => {
       <div className="container-site">
         <Reveal className="section-head">
           <div>
-            <p className="eyebrow">{SECTION_LABELS.cases}</p>
             <h2 className="title-section max-w-[14ch] text-content">{CASES.title}</h2>
           </div>
           {casosLive && casos && (

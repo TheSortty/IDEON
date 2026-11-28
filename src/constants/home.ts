@@ -22,14 +22,6 @@ export const HERO = {
   secondaryCta: 'Ver proyectos',
 } as const;
 
-// Etiquetas numeradas de los encabezados de sección ("01 · Proceso").
-export const SECTION_LABELS = {
-  process: '01 · Proceso',
-  advantages: '02 · Diferenciales',
-  services: '03 · Servicios',
-  cases: '04 · Casos',
-} as const;
-
 // Divisor: la palabra que rota. La lista completa va en el aria-label (los
 // lectores de pantalla no ven la animación).
 export const ROTATOR = {

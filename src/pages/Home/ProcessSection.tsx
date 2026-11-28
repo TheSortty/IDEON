@@ -1,7 +1,7 @@
 import React from 'react';
 import AppLink from '../../components/ui/AppLink';
 import Reveal from '../../components/ui/Reveal';
-import { PROCESS, SECTION_LABELS } from '../../constants/home';
+import { PROCESS } from '../../constants/home';
 import { NAV_ITEMS } from '../../constants/navigation';
 import { resolveNav } from '../../routes';
 
@@ -19,7 +19,6 @@ const ProcessSection: React.FC = () => {
       <div className="container-site">
         <Reveal className="section-head">
           <div>
-            <p className="eyebrow">{SECTION_LABELS.process}</p>
             <h2 className="title-section text-content">
               {PROCESS.titleStart}
               <br />

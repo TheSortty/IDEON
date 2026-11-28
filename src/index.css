@@ -1022,26 +1022,6 @@
   /* Texto corrido acotado a ~65 caracteres por línea. */
   .measure { max-width: 62ch; }
 
-  /* Etiqueta numerada en monoespaciada ("01 · PROCESO"). */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: var(--s-5);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgb(var(--accent-text));
-  }
-  .eyebrow::before {
-    content: '';
-    width: 28px;
-    height: 1px;
-    background: currentColor;
-  }
-
   /* Título del inicio: cada línea sube desde una máscara. CSS (no JS) para
      que arranque con el HTML pre-renderizado y no demore el LCP. */
   .mask-line {
