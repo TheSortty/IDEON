@@ -17,13 +17,13 @@ interface CtaBandProps {
 const CtaBand: React.FC<CtaBandProps> = ({ title, text, children, id, className = 'pb-10 pt-6' }) => (
   <section id={id} className={className}>
     <div className="container-site">
-      <Reveal className="cta-band relative flex flex-col items-center gap-[22px] overflow-hidden rounded-[32px] border border-brand-text-primary/15 px-6 py-[clamp(44px,6vw,84px)] text-center">
+      <Reveal className="cta-band relative flex flex-col items-center gap-[clamp(20px,2vw,32px)] overflow-hidden rounded-[32px] border border-brand-text-primary/15 px-6 py-[clamp(48px,7vw,120px)] text-center">
         <span
           aria-hidden="true"
           className="pointer-events-none absolute -top-[140px] left-1/2 -ml-[230px] h-[460px] w-[460px] animate-orb rounded-full bg-brand-primary opacity-[0.22] blur-[90px]"
         />
-        <h2 className="relative max-w-[780px] font-extrabold text-brand-text-primary">{title}</h2>
-        {text && <p className="relative max-w-[560px] text-lg leading-relaxed text-brand-text-primary/80">{text}</p>}
+        <h2 className="relative max-w-[1200px] font-black text-brand-text-primary">{title}</h2>
+        {text && <p className="relative max-w-[720px] text-[clamp(17px,1.35vw,22px)] leading-relaxed text-brand-text-primary/80">{text}</p>}
         <div className="relative flex flex-wrap justify-center gap-3.5">{children}</div>
       </Reveal>
     </div>
@@ -33,4 +33,4 @@ const CtaBand: React.FC<CtaBandProps> = ({ title, text, children, id, className 
 export default CtaBand;
 
 /** Clases para un botón secundario sobre la franja (que siempre es oscura). */
-export const ON_BAND_GHOST = 'border-brand-text-primary/20 bg-brand-text-primary/5 text-brand-text-primary';
+export const ON_BAND_GHOST = '!border-brand-text-primary/25 !bg-brand-text-primary/10 text-brand-text-primary';

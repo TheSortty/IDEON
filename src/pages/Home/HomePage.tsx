@@ -7,7 +7,7 @@ import { ORGANIZATION_ID, SITE_URL, WEBSITE_ID, absoluteUrl } from '../../consta
 
 // Secciones
 import HomeHero from './HomeHero';
-import ServicesMarquee from './ServicesMarquee';
+import WordsDivider from './WordsDivider';
 import ProcessSection from './ProcessSection';
 import AdvantagesSection from './AdvantagesSection';
 import ServicesPromo from './ServicesPromo';
@@ -42,7 +42,7 @@ const HomePage: React.FC = () => {
     // se sacaron (se veían como glow alrededor del contenido).
     <div className="relative isolate overflow-clip">
       <HomeHero />
-      <ServicesMarquee />
+      <WordsDivider />
       <ProcessSection />
       <AdvantagesSection />
       <ServicesPromo />

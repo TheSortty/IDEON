@@ -78,7 +78,7 @@ const ContactoPage: React.FC = () => {
             panel izquierdo, con el mensaje ocupando el espacio que sobra. */}
         <div className="container-site grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] items-stretch gap-12">
           <div className="flex flex-col gap-[26px]">
-            <h1 className="animate-rise text-[clamp(2.5rem,5vw,3.875rem)] font-extrabold text-content [animation-delay:150ms]">
+            <h1 className="animate-rise text-h1 font-extrabold text-content [animation-delay:150ms]">
               {CONTACTO.title[0]}
               <span className="text-gradient-pan animate-gradient-pan">{CONTACTO.title[1]}</span>
             </h1>
@@ -97,7 +97,7 @@ const ContactoPage: React.FC = () => {
                 <span className="block text-xl font-extrabold">
                   {CONTACTO.whatsappTitle} <span aria-hidden="true">→</span>
                 </span>
-                <span className="block text-[15px] font-medium opacity-90">{CONTACTO.phoneDisplay}</span>
+                <span className="block text-[clamp(15px,1.05vw,18px)] font-medium opacity-90">{CONTACTO.phoneDisplay}</span>
               </span>
             </Button>
 
@@ -125,7 +125,7 @@ const ContactoPage: React.FC = () => {
 
             <SpotlightCard className="plan-featured animate-rise overflow-visible rounded-[20px] border-2 border-transparent bg-surface-raised/70 p-7 [animation-delay:550ms]">
               <h2 className="text-xl font-extrabold text-content">{CONTACTO.nextTitle}</h2>
-              <ol className="m-0 mt-3.5 flex list-none flex-col gap-3 p-0 text-[15px] leading-normal text-content-muted">
+              <ol className="m-0 mt-3.5 flex list-none flex-col gap-3 p-0 text-[clamp(15px,1.05vw,18px)] leading-normal text-content-muted">
                 {CONTACTO.nextSteps.map((step, i) => (
                   <li key={step} className="flex gap-3">
                     <strong className="text-accent-text">{i + 1}.</strong>
@@ -142,8 +142,8 @@ const ContactoPage: React.FC = () => {
             className="glass flex h-full animate-rise flex-col gap-5 rounded-[28px] p-[clamp(28px,4vw,44px)] shadow-[0_30px_80px_-20px_rgb(0_0_0/0.5)] [animation-delay:350ms]"
           >
             <div>
-              <h2 id="form-titulo" className="mb-1.5 text-[26px] font-extrabold text-content">{CONTACTO.formTitle}</h2>
-              <p className="text-[15px] text-content-muted">{CONTACTO.formText}</p>
+              <h2 id="form-titulo" className="mb-1.5 text-[clamp(26px,2vw,34px)] font-extrabold text-content">{CONTACTO.formTitle}</h2>
+              <p className="text-[clamp(15px,1.05vw,18px)] text-content-muted">{CONTACTO.formText}</p>
             </div>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-4">
               <div className="flex flex-col gap-2">

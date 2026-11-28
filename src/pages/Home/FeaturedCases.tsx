@@ -32,7 +32,7 @@ const CardBody: React.FC<{ item: FeaturedCase; linked: boolean }> = ({ item, lin
       </span>
     )}
     {/* Nombre gigante calado (solo contorno), detrás del contenido. */}
-    <span aria-hidden="true" className={cn('case-outline glow-bg', item.cover && '[-webkit-text-stroke-color:rgb(255_255_255/0.35)]')}>
+    <span aria-hidden="true" className={cn('case-outline glow-bg', item.cover && '!text-white/20')}>
       {item.name}
     </span>
     {linked && (

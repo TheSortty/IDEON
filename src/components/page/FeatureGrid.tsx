@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Icon from '../ui/Icon';
 import type { Feature } from '../../constants/services';
+import { balancedGrid } from '../../lib/grid';
+import { cn } from '../../lib/cn';
 
 const STEP_MS = 1080;
 
@@ -38,15 +40,15 @@ const FeatureGrid: React.FC<{ items: readonly Feature[] }> = ({ items }) => {
   }, [items.length]);
 
   return (
-    <ul ref={ref} className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,230px),1fr))] gap-3 p-0">
+    <ul ref={ref} className={cn(balancedGrid(items.length, { max: 5 }), 'm-0 list-none gap-3 p-0')}>
       {items.map((item, i) => (
         <li
           key={item.label}
           data-active={active === i ? 'true' : 'false'}
-          className="feat-card glass flex items-center gap-3.5 rounded-2xl px-[18px] py-4 text-[15px] font-medium leading-snug text-content transition-[transform,border-color,background-color,box-shadow] duration-long ease-emphasis"
+          className="feat-card glass flex items-center gap-4 rounded-2xl px-[clamp(18px,1.4vw,26px)] py-[clamp(16px,1.3vw,24px)] text-[clamp(16px,1.15vw,20px)] font-semibold leading-snug text-content transition-[transform,border-color,background-color,box-shadow] duration-long ease-emphasis"
         >
-          <span className="feat-ico flex h-[38px] w-[38px] flex-shrink-0 items-center justify-center rounded-[11px] border border-accent/35 bg-accent/15 text-accent transition-[transform,background-color,box-shadow] duration-long ease-emphasis">
-            <Icon name={item.icon} size={18} />
+          <span className="feat-ico flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[11px] border border-accent/35 bg-accent/15 text-accent transition-[transform,background-color,box-shadow] duration-long ease-emphasis">
+            <Icon name={item.icon} size={20} />
           </span>
           {item.label}
         </li>

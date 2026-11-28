@@ -139,18 +139,20 @@
        El tracking se CIERRA a medida que crece el viewport — eso es lo que
        hace que un h1 grande se lea compacto en vez de aireado. */
     /* Escala del diseño de Celeste (site.css: .h1 .h2 .h3). */
-    --h1-size: clamp(2.5rem, 5.4vw, 4.375rem);
-    --h1-line: 1.04;
-    --h1-track: -0.035em;
+    /* Escala agrandada con el contenedor ancho (28/11/2026): con 1680px de
+       contenido, los títulos de 70/48px quedaban chicos. */
+    --h1-size: clamp(2.5rem, 5.6vw, 6.25rem);
+    --h1-line: 0.98;
+    --h1-track: -0.03em;
 
-    --h2-size: clamp(1.875rem, 3.8vw, 3rem);
-    --h2-line: 1.1;
-    --h2-track: -0.02em;
+    --h2-size: clamp(2.125rem, 4.2vw, 4.5rem);
+    --h2-line: 1;
+    --h2-track: -0.03em;
 
-    --h3-size: 1.3125rem;
-    --h3-track: -0.01em;
+    --h3-size: clamp(1.3125rem, 1.45vw, 1.75rem);
+    --h3-track: -0.015em;
 
-    --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+    --body-size: clamp(1rem, 0.9rem + 0.35vw, 1.25rem);
 
     /* Ritmo vertical: un solo token reemplaza los 48/64/80/96 sueltos.
        El valor del brief (clamp(4rem, 2rem + 6vw, 9rem)) estaba calibrado
@@ -217,6 +219,14 @@
     --lamp-glow: 255 180 0;
     --lamp-morph: var(--lamp-pink);
     --band: rgb(33 17 92 / 0.55);
+  }
+
+  /* Base que crece en pantallas grandes: 16px hasta 1280px, 18px a 1920px.
+     Escala todo lo que está en rem (textos, espaciados y radios de Tailwind)
+     sin tocar el celular, y respeta el tamaño de letra que elija el usuario
+     (es un porcentaje, no px). */
+  html {
+    font-size: clamp(100%, 0.3125vw + 75%, 112.5%);
   }
 
   h1 {
@@ -1075,21 +1085,6 @@
     .ascii-size { font-size: clamp(9px, 1.02vw, 17px); }
   }
 
-  /* Franja de servicios en movimiento: dos pistas iguales que se desplazan
-     una detrás de otra (transform), se pausa al pasar el mouse. */
-  .marquee {
-    display: flex;
-    overflow: hidden;
-    user-select: none;
-  }
-  .marquee-track {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    animation: marquee 38s linear infinite;
-  }
-  .marquee:hover .marquee-track { animation-play-state: paused; }
-
   /* Proceso: tarjetas apiladas que se superponen al bajar. Solo en pantallas
      anchas; en celular quedan apiladas normales. */
   @media (min-width: 768px) {
@@ -1162,8 +1157,10 @@
     font-size: clamp(110px, 12vw, 230px);
     line-height: 1;
     letter-spacing: -0.04em;
-    color: transparent;
-    -webkit-text-stroke: 1.5px var(--c-line);
+    /* Relleno tenue y no contorno: el trazo de la tipografía variable dibuja
+       los contornos internos superpuestos de cada letra (líneas sueltas). */
+    color: var(--c-line);
+    opacity: 0.4;
     transform: translate3d(0, -50%, 0);
     transition: transform 1100ms var(--ease-emphasis);
     pointer-events: none;
@@ -1220,19 +1217,6 @@
     .contact-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .contact-row > * { border-bottom: 0; padding-left: var(--s-5); border-left: 1px solid rgb(var(--ivory) / 0.18); }
     .contact-row > :first-child { padding-left: 0; border-left: 0; }
-  }
-
-  /* "IDEON" gigante calado al pie. */
-  .footer-word {
-    display: block;
-    font-weight: 900;
-    font-size: 11vw;
-    line-height: 0.8;
-    letter-spacing: -0.045em;
-    white-space: nowrap;
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgb(var(--text) / 0.22);
-    user-select: none;
   }
 
   /* Header: transparente sobre el inicio, sólido con desenfoque al bajar,
@@ -1355,7 +1339,6 @@
 @keyframes tw-cat { 0%, 100% { transform: none; } 15% { transform: translateY(-4px); box-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.45); } 30% { transform: none; } }
 
 @keyframes mask-up { from { transform: translate3d(0, 105%, 0); } to { transform: none; } }
-@keyframes marquee { to { transform: translate3d(-100%, 0, 0); } }
 
 @keyframes progress-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
@@ -1367,9 +1350,6 @@
   .dash-line path { stroke-dashoffset: 0 !important; }
   .build-cursor, .dash-sel, .case-progress { display: none; }
   .tilt, .glow-lift:hover, .case-card:hover .case-outline { transform: none !important; }
-  .marquee-track { animation: none !important; }
-  .marquee { flex-wrap: wrap; }
-  .marquee-track[aria-hidden='true'] { display: none; }
 }
 
 /* "Reducir movimiento" del sistema: nada se anima y todo el contenido queda

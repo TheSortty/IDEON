@@ -15,6 +15,8 @@ import StoreMock from '../../components/illustrations/StoreMock';
 import { useServicePageSeo } from '../../components/page/servicePageSeo';
 import { EXPLORE, SERVICIOS_META, TIENDA, TIENDA_META } from '../../constants/services';
 import { whatsappUrl } from '../../constants/contact';
+import { balancedGrid } from '../../lib/grid';
+import { cn } from '../../lib/cn';
 
 const TiendasOnlinePage: React.FC = () => {
   useServicePageSeo(TIENDA_META, { parents: [SERVICIOS_META], service: { serviceType: 'Desarrollo de tiendas online' }, faqs: TIENDA.faqs });
@@ -39,14 +41,14 @@ const TiendasOnlinePage: React.FC = () => {
 
       <section id="problema">
         <div className="container-site">
-          <Reveal className="mb-10 max-w-[720px]">
+          <Reveal className="mb-10 max-w-[1100px]">
             <h2 className="font-extrabold text-content">{TIENDA.problemTitle}</h2>
           </Reveal>
-          <Reveal className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-5">
+          <Reveal className={cn(balancedGrid(TIENDA.problems.length), 'gap-5')}>
             {TIENDA.problems.map((item, i) => (
-              <SpotlightCard key={item.title} texture={i % 2 ? 'grid' : 'dots'} className="p-[30px]">
-                <h3 className="font-bold text-content">{item.title}</h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-content-muted">{item.description}</p>
+              <SpotlightCard key={item.title} texture={i % 2 ? 'grid' : 'dots'} className="h-full p-[clamp(24px,2.2vw,40px)]">
+                <h3 className="font-extrabold text-content">{item.title}</h3>
+                <p className="mt-2.5 text-[clamp(15px,1.05vw,18px)] leading-relaxed text-content-muted">{item.description}</p>
               </SpotlightCard>
             ))}
           </Reveal>

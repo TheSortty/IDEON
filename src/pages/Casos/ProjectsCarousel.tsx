@@ -52,7 +52,7 @@ const ProjectsCarousel: React.FC = () => {
               setFilter(f.id);
               setIndex(0);
             }}
-            className={cn(pillBase, 'min-h-[46px] px-[18px] text-[15px]', filter === f.id ? pillOn : pillOff)}
+            className={cn(pillBase, 'min-h-[46px] px-[18px] text-[clamp(15px,1.05vw,18px)]', filter === f.id ? pillOn : pillOff)}
           >
             {f.label}
           </button>
@@ -91,7 +91,7 @@ const ProjectsCarousel: React.FC = () => {
             >
               <span aria-hidden="true" className="case-glow pointer-events-none absolute -right-[140px] -top-40 h-[520px] w-[520px] animate-orb rounded-full opacity-[0.28] blur-[90px]" />
               <div className="relative flex flex-col gap-[18px]">
-                <h3 className="text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">{project.name}</h3>
+                <h3 className="text-[clamp(2.25rem,4.4vw,4.5rem)] font-extrabold leading-[1.05] tracking-[-0.03em]">{project.name}</h3>
                 <p className="case-muted max-w-[520px] text-lg leading-relaxed">{project.description}</p>
                 <div className="flex flex-wrap gap-3">
                   {hasCase && project.casePath && (
@@ -134,7 +134,7 @@ const ProjectsCarousel: React.FC = () => {
                       </span>
                     </div>
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="inline-flex items-center gap-2.5 rounded-full border border-brand-text-primary/20 bg-brand-background/80 px-5 py-3 text-[15px] font-extrabold tracking-[0.02em] text-brand-text-primary shadow-[0_16px_40px_-14px_rgb(0_0_0/0.7)] backdrop-blur-md">
+                      <span className="inline-flex items-center gap-2.5 rounded-full border border-brand-text-primary/20 bg-brand-background/80 px-5 py-3 text-[clamp(15px,1.05vw,18px)] font-extrabold tracking-[0.02em] text-brand-text-primary shadow-[0_16px_40px_-14px_rgb(0_0_0/0.7)] backdrop-blur-md">
                         <span className="h-2 w-2 animate-dot-pulse rounded-full bg-[rgb(var(--lamp-yellow))]" />
                         {CASOS.upcoming}
                       </span>

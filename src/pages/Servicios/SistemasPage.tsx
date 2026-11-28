@@ -17,6 +17,8 @@ import { CASE_STUDIES } from '../../constants/cases';
 import { NAV_ITEMS } from '../../constants/navigation';
 import { whatsappUrl } from '../../constants/contact';
 import { resolveNav } from '../../routes';
+import { balancedGrid } from '../../lib/grid';
+import { cn } from '../../lib/cn';
 
 const SistemasPage: React.FC = () => {
   useServicePageSeo(SISTEMAS_META, { parents: [SERVICIOS_META], service: { serviceType: 'Desarrollo de software a medida' }, faqs: SISTEMAS.faqs });
@@ -47,16 +49,16 @@ const SistemasPage: React.FC = () => {
 
       <section id="que-construimos">
         <div className="container-site">
-          <Reveal className="mb-10 max-w-[720px]">
+          <Reveal className="mb-10 max-w-[1100px]">
             <h2 className="font-extrabold text-content">{SISTEMAS.buildTitle}</h2>
           </Reveal>
-          <Reveal className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-4">
+          <Reveal className={cn(balancedGrid(SISTEMAS.build.length, { max: 5 }), 'gap-4')}>
             {SISTEMAS.build.map((item, i) => (
               <IconCard
                 key={item.title}
                 item={item}
                 compact
-                className={i === SISTEMAS.build.length - 1 ? 'border-accent/45 p-7' : undefined}
+                className={i === SISTEMAS.build.length - 1 ? 'border-accent/45 p-[clamp(24px,2.2vw,40px)]' : undefined}
               />
             ))}
           </Reveal>
@@ -64,7 +66,7 @@ const SistemasPage: React.FC = () => {
       </section>
 
       <section id="proceso">
-        <div className="container-site grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] items-start gap-14">
+        <div className="container-site grid grid-cols-1 items-start gap-x-16 gap-y-10 min-[1000px]:grid-cols-2">
           <Reveal className="pinned-intro">
             <h2 className="font-extrabold text-content">{SISTEMAS.processTitle}</h2>
           </Reveal>

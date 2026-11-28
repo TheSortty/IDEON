@@ -22,6 +22,9 @@ Landing page de IDEON. Repositorio: `TheSortty/IDEON`. Rama de trabajo: `main`.
   un HTML estático por ruta (contenido + `<head>` propio) y React lo hidrata en el
   navegador
 - **Cloudflare Workers** con static assets, vía `@cloudflare/vite-plugin` y `wrangler 4`
+- **Deploy automático**: Cloudflare Workers Builds está conectado al repo. Todo
+  push a `main` (directo o por merge de un PR) compila y publica en ideon.ar
+  solo; los PR muestran el check "Workers Builds: ideon"
 
 ## Comandos
 
@@ -30,7 +33,7 @@ npm ci              # instalar dependencias (usar ci, no install)
 npm run dev         # servidor de desarrollo de Vite
 npm run build       # vite build + pre-render de cada ruta a dist/<ruta>/index.html
 npm run preview     # build + wrangler dev (emula Workers localmente)
-npm run deploy      # build + wrangler deploy  ← NO EJECUTAR (ver Reglas)
+npm run deploy      # build + wrangler deploy a mano ← NO EJECUTAR (ver Reglas)
 ```
 
 No hay script de lint ni de tests.
@@ -86,8 +89,12 @@ Si alguna falla, arreglarlo antes de pushear.
 
 ## Reglas
 
-- **Nunca correr `npm run deploy` ni ningún comando de `wrangler` que publique.**
-  El deploy a producción lo hace una persona, a mano. Tu trabajo termina en la rama.
+- **Pushear a `main` es publicar**: Cloudflare despliega cada push a `main` a
+  producción en un par de minutos. Antes de pushear ahí, correr la verificación
+  de abajo. Si el sitio no cambia, revisar el check "Workers Builds: ideon" del
+  commit en GitHub (o los builds del worker `ideon` en Cloudflare).
+- **No correr `npm run deploy` ni comandos de `wrangler` que publiquen**: no
+  hace falta (el deploy es automático) y saltearía el build de Cloudflare.
 - **No modificar `wrangler.jsonc`, `vite.config.ts` ni `tsconfig.json`** sin
   preguntar primero. Son configuración de infraestructura.
 - **No "arreglar" el `README.md`** como efecto colateral de otra tarea. Si hay que

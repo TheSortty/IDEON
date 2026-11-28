@@ -39,7 +39,7 @@ const ContactoExitosoPage: React.FC = () => {
               <span className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-accent/20 text-accent">
                 <Icon name="check" size={34} strokeWidth={2.5} />
               </span>
-              <h1 className="text-[clamp(1.75rem,4vw,2.5rem)] font-extrabold text-content">{COPY.title}</h1>
+              <h1 className="text-h2 font-extrabold text-content">{COPY.title}</h1>
               <p className="max-w-[380px] text-base leading-relaxed text-content-muted">{COPY.text}</p>
               <div className="flex flex-wrap justify-center gap-3">
                 <Button to={CASOS_META.path}>{COPY.cases}</Button>

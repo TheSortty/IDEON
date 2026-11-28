@@ -12,6 +12,7 @@ import { useServicePageSeo } from '../../components/page/servicePageSeo';
 import { NOSOTROS, NOSOTROS_META, type TeamTone } from '../../constants/nosotros';
 import { CASOS_META } from '../../constants/cases';
 import { cn } from '../../lib/cn';
+import { balancedGrid } from '../../lib/grid';
 
 const TONE: Record<TeamTone, string> = {
   magenta: 'team-magenta',
@@ -31,11 +32,11 @@ const NosotrosPage: React.FC = () => {
             <span aria-hidden="true"> / </span>
             <span aria-current="page" className="text-content">{NOSOTROS_META.name}</span>
           </nav>
-          <h1 className="max-w-[1000px] animate-rise font-extrabold text-content [animation-delay:150ms]">
+          <h1 className="max-w-[1300px] animate-rise font-extrabold text-content [animation-delay:150ms]">
             {NOSOTROS.title[0]}
             <span className="text-gradient-pan animate-gradient-pan">{NOSOTROS.title[1]}</span>
           </h1>
-          <p className="max-w-[720px] animate-rise text-xl leading-relaxed text-content-muted [animation-delay:300ms]">{NOSOTROS.lead}</p>
+          <p className="max-w-[1100px] animate-rise text-xl leading-relaxed text-content-muted [animation-delay:300ms]">{NOSOTROS.lead}</p>
         </div>
       </section>
 
@@ -43,10 +44,10 @@ const NosotrosPage: React.FC = () => {
 
       <section id="equipo" className="!pt-10">
         <div className="container-site">
-          <Reveal className="mb-10 max-w-[680px]">
+          <Reveal className="mb-10 max-w-[1100px]">
             <h2 className="font-extrabold text-content">{NOSOTROS.teamTitle}</h2>
           </Reveal>
-          <Reveal className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
+          <Reveal className={cn(balancedGrid(NOSOTROS.team.length, { max: 3 }), 'gap-6')}>
             {NOSOTROS.team.map((member) => (
               <SpotlightCard key={member.name} as="article" className="group rounded-3xl">
                 <div className={cn('team-head relative flex h-[280px] flex-col overflow-hidden px-[26px] py-6', TONE[member.tone])}>
@@ -63,9 +64,9 @@ const NosotrosPage: React.FC = () => {
                   />
                 </div>
                 <div className="flex flex-col gap-2 p-7">
-                  <h3 className="text-[22px] font-extrabold text-content">{member.name}</h3>
-                  <p className="text-[15px] font-bold text-accent-text">{member.role}</p>
-                  <p className="text-[15px] leading-relaxed text-content-muted">{member.bio}</p>
+                  <h3 className="text-[clamp(22px,1.6vw,28px)] font-extrabold text-content">{member.name}</h3>
+                  <p className="text-[clamp(15px,1.05vw,18px)] font-bold text-accent-text">{member.role}</p>
+                  <p className="text-[clamp(15px,1.05vw,18px)] leading-relaxed text-content-muted">{member.bio}</p>
                 </div>
               </SpotlightCard>
             ))}
@@ -80,14 +81,14 @@ const NosotrosPage: React.FC = () => {
             <p className="text-lg leading-relaxed text-content-muted">{NOSOTROS.valuesText}</p>
           </Reveal>
           {/* Ventajas → recursos C + D (luz al cursor + texturas). */}
-          <Reveal className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4">
+          <Reveal className={cn(balancedGrid(NOSOTROS.values.length, { max: 2 }), 'gap-4')}>
             {NOSOTROS.values.map((value, i) => (
-              <SpotlightCard key={value.title} texture={i % 2 ? 'grid' : 'dots'} className="p-[26px]">
-                <span className="flex h-[46px] w-[46px] items-center justify-center rounded-[14px] border border-accent/35 bg-accent/15 text-accent">
+              <SpotlightCard key={value.title} texture={i % 2 ? 'grid' : 'dots'} className="h-full p-[clamp(24px,2.2vw,40px)]">
+                <span className="flex h-14 w-14 items-center justify-center rounded-[14px] border border-accent/35 bg-accent/15 text-accent">
                   <Icon name={value.icon} />
                 </span>
-                <h3 className="mt-3 text-[19px] font-bold text-content">{value.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-content-muted">{value.description}</p>
+                <h3 className="mt-3 text-[clamp(19px,1.45vw,26px)] font-bold text-content">{value.title}</h3>
+                <p className="mt-2 text-[clamp(15px,1.05vw,18px)] leading-relaxed text-content-muted">{value.description}</p>
               </SpotlightCard>
             ))}
           </Reveal>
@@ -99,10 +100,10 @@ const NosotrosPage: React.FC = () => {
           <Reveal>
             <SpotlightCard className="plan-featured overflow-visible rounded-[28px] border-2 border-transparent bg-surface-raised/70 p-[clamp(28px,4vw,56px)]">
               <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-10">
-                <h2 className="text-[clamp(1.625rem,3vw,2.375rem)] font-extrabold text-content">{NOSOTROS.historyTitle}</h2>
+                <h2 className="text-h2 font-extrabold text-content">{NOSOTROS.historyTitle}</h2>
                 <div className="flex flex-col gap-4">
                   {NOSOTROS.history.map((paragraph, i) => (
-                    <p key={i} className="text-[17px] leading-[1.7] text-content-muted">
+                    <p key={i} className="text-[clamp(17px,1.2vw,20px)] leading-[1.7] text-content-muted">
                       {paragraph.map((part) =>
                         'highlight' in part && part.highlight ? (
                           // pr: la cursiva se inclina y el recorte del degradado
@@ -125,8 +126,8 @@ const NosotrosPage: React.FC = () => {
 
       <section id="convenios" className="!pt-6">
         <div className="container-site">
-          <Reveal className="mb-7 max-w-[680px]">
-            <h2 className="text-[clamp(1.625rem,3vw,2.375rem)] font-extrabold text-content">{NOSOTROS.partnersTitle}</h2>
+          <Reveal className="mb-7 max-w-[1100px]">
+            <h2 className="text-h2 font-extrabold text-content">{NOSOTROS.partnersTitle}</h2>
           </Reveal>
           <Reveal>
             <SpotlightCard className="rounded-3xl p-[clamp(28px,4vw,44px)]">
@@ -137,7 +138,7 @@ const NosotrosPage: React.FC = () => {
                       <Icon name="receipt" size={26} />
                     </span>
                     <span>
-                      <span className="block text-[26px] font-black tracking-[-0.01em] text-content">{NOSOTROS.partner.name}</span>
+                      <span className="block text-[clamp(26px,2vw,34px)] font-black tracking-[-0.01em] text-content">{NOSOTROS.partner.name}</span>
                       <span className="text-sm text-content-muted">{NOSOTROS.partner.by}</span>
                     </span>
                   </div>

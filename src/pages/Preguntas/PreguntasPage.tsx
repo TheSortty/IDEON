@@ -13,7 +13,7 @@ import { cn } from '../../lib/cn';
 const ALL_FAQS = PREGUNTAS.topics.flatMap((topic) => topic.faqs);
 
 const pill =
-  'opt inline-flex min-h-[46px] items-center rounded-full border-2 px-5 text-[15px] font-semibold transition-[color,background-color,border-color,transform] duration-medium hover:-translate-y-0.5';
+  'opt inline-flex min-h-[46px] items-center rounded-full border-2 px-5 text-[clamp(15px,1.05vw,18px)] font-semibold transition-[color,background-color,border-color,transform] duration-medium hover:-translate-y-0.5';
 
 const PreguntasPage: React.FC = () => {
   // Todas las preguntas van al JSON-LD; el filtro solo cambia qué se ve.
@@ -28,13 +28,13 @@ const PreguntasPage: React.FC = () => {
   return (
     <PageShell orb="center">
       <section className="pb-10 pt-[72px]">
-        <div className="mx-auto flex max-w-[880px] flex-col items-center gap-[18px] px-6 text-center">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-[18px] px-6 text-center">
           <nav aria-label="Ruta" className="animate-rise text-sm text-content-muted">
             <Link to="/" className="text-content-muted no-underline transition-colors hover:text-content">Inicio</Link>
             <span aria-hidden="true"> / </span>
             <span aria-current="page" className="text-content">{PREGUNTAS_META.name}</span>
           </nav>
-          <h1 className="animate-rise text-[clamp(2.25rem,4.6vw,3.625rem)] font-extrabold text-content [animation-delay:150ms]">
+          <h1 className="animate-rise text-h1 font-extrabold text-content [animation-delay:150ms]">
             {PREGUNTAS.title[0]}
             <span className="text-gradient-pan animate-gradient-pan">{PREGUNTAS.title[1]}</span>
           </h1>
@@ -61,7 +61,7 @@ const PreguntasPage: React.FC = () => {
       </section>
 
       <section className="!pb-6 !pt-4">
-        <div className="mx-auto flex max-w-[880px] flex-col gap-3 px-6">
+        <div className="mx-auto flex max-w-[1200px] flex-col gap-3 px-6">
           {/* Todas cerradas al entrar: cada persona abre la que le interesa. */}
           {PREGUNTAS.topics.map((t) =>
             t.faqs.map((faq) => (

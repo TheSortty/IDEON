@@ -16,6 +16,8 @@ import WebTypesCarousel from '../../components/illustrations/WebTypesCarousel';
 import { useServicePageSeo } from '../../components/page/servicePageSeo';
 import { EXPLORE, SERVICIOS_META, TIENDA_META, WEB, WEB_META } from '../../constants/services';
 import { whatsappUrl } from '../../constants/contact';
+import { balancedGrid } from '../../lib/grid';
+import { cn } from '../../lib/cn';
 
 const PaginasWebPage: React.FC = () => {
   useServicePageSeo(WEB_META, { parents: [SERVICIOS_META], service: { serviceType: 'Diseño y desarrollo de páginas web' }, faqs: WEB.faqs });
@@ -40,10 +42,10 @@ const PaginasWebPage: React.FC = () => {
 
       <section id="por-que">
         <div className="container-site">
-          <Reveal className="mb-10 max-w-[720px]">
+          <Reveal className="mb-10 max-w-[1100px]">
             <h2 className="font-extrabold text-content">{WEB.whyTitle}</h2>
           </Reveal>
-          <Reveal className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-5">
+          <Reveal className={cn(balancedGrid(WEB.why.length), 'gap-5')}>
             {WEB.why.map((item) => (
               <IconCard key={item.title} item={item} />
             ))}
@@ -53,7 +55,7 @@ const PaginasWebPage: React.FC = () => {
 
       <section id="tipos">
         <div className="container-site">
-          <Reveal className="mb-8 max-w-[720px]">
+          <Reveal className="mb-8 max-w-[1100px]">
             <h2 className="font-extrabold text-content">{WEB.typesTitle}</h2>
           </Reveal>
           <WebTypesCarousel types={WEB.types} />
@@ -80,7 +82,7 @@ const PaginasWebPage: React.FC = () => {
           <Reveal>
             <h2 className="font-extrabold text-content">{WEB.measureTitle}</h2>
           </Reveal>
-          <Reveal className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-5">
+          <Reveal className={cn(balancedGrid(WEB.measure.length), 'gap-5')}>
             {WEB.measure.map((item) => (
               <IconCard key={item.title} item={item} />
             ))}

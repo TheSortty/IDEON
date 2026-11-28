@@ -34,7 +34,7 @@ const FinalCta: React.FC = () => {
                 rel="noopener noreferrer"
                 variant="ghost"
                 size="lg"
-                className="border-brand-text-primary/20 bg-brand-text-primary/5 text-brand-text-primary"
+                className="!border-brand-text-primary/25 !bg-brand-text-primary/10 text-brand-text-primary"
               >
                 {FINAL_CTA.whatsapp}
               </Button>

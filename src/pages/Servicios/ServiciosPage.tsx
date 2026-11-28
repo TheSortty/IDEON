@@ -14,13 +14,14 @@ import { SERVICE_LINES, SERVICIOS, SERVICIOS_META, type Plan } from '../../const
 import { COTIZAR } from '../../constants/navigation';
 import { isLivePath } from '../../routes';
 import { cn } from '../../lib/cn';
+import { balancedGrid } from '../../lib/grid';
 
 const PlanCard: React.FC<{ plan: Plan }> = ({ plan }) => {
   const featured = plan.featured === true;
   return (
     <SpotlightCard
       className={cn(
-        'flex flex-col overflow-visible rounded-3xl p-9',
+        'flex flex-col overflow-visible rounded-3xl p-[clamp(28px,2.6vw,48px)]',
         featured && 'plan-featured border-2 border-transparent bg-surface-raised/70',
       )}
     >
@@ -34,7 +35,7 @@ const PlanCard: React.FC<{ plan: Plan }> = ({ plan }) => {
           <Icon name={plan.icon} />
         </span>
         <div className="flex flex-wrap items-center gap-3">
-          <h2 className="text-[34px] font-extrabold leading-tight text-content">{plan.name}</h2>
+          <h2 className="text-[clamp(34px,2.6vw,46px)] font-extrabold leading-tight text-content">{plan.name}</h2>
           <span
             className={cn(
               'rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.08em]',
@@ -44,9 +45,9 @@ const PlanCard: React.FC<{ plan: Plan }> = ({ plan }) => {
             {plan.tag}
           </span>
         </div>
-        <p className="text-base leading-relaxed text-content-muted">{plan.description}</p>
+        <p className="text-[clamp(16px,1.15vw,19px)] leading-relaxed text-content-muted">{plan.description}</p>
         {plan.includesFrom && <p className="text-sm font-bold text-accent-text">{plan.includesFrom}</p>}
-        <ul className="check-list m-0 flex flex-grow list-none flex-col gap-3 p-0 text-[15px] leading-normal text-content">
+        <ul className="check-list m-0 flex flex-grow list-none flex-col gap-3 p-0 text-[clamp(15px,1.05vw,18px)] leading-normal text-content">
           {plan.features.map((feature) => (
             <li key={feature}>{feature}</li>
           ))}
@@ -75,7 +76,7 @@ const ServiciosPage: React.FC = () => {
     <PageShell orb="center">
       <section className="pb-14 pt-[72px]">
         <div className="container-site flex flex-col items-center gap-[22px] text-center">
-          <h1 className="max-w-[900px] animate-rise font-extrabold text-content">
+          <h1 className="max-w-[1200px] animate-rise font-extrabold text-content">
             {before}
             <span className="text-gradient-pan animate-gradient-pan">{highlight}</span>
             {after}
@@ -86,13 +87,13 @@ const ServiciosPage: React.FC = () => {
       <PageNav items={SERVICIOS.pageNav} />
 
       <section id="planes" className="!pt-6">
-        <Reveal className="container-site grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] items-stretch gap-6 pt-4">
+        <Reveal className={cn(balancedGrid(SERVICIOS.plans.length, { max: 3, mid: 1 }), 'container-site items-stretch gap-6 pt-4')}>
           {SERVICIOS.plans.map((plan) => (
             <PlanCard key={plan.name} plan={plan} />
           ))}
         </Reveal>
         <Reveal className="container-site mt-8">
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))] gap-4">
+          <div className={cn(balancedGrid(SERVICIOS.trust.length), 'gap-4')}>
             {SERVICIOS.trust.map((item) => (
               <SpotlightCard key={item.title} className="rounded-[18px] px-[22px] py-5">
                 <div className="flex items-center gap-3.5">
@@ -100,8 +101,8 @@ const ServiciosPage: React.FC = () => {
                     <Icon name={item.icon} size={18} />
                   </span>
                   <span className="flex flex-col gap-1">
-                    <strong className="text-base text-content">{item.title}</strong>
-                    <span className="text-sm text-content-muted">{item.description}</span>
+                    <strong className="text-[clamp(16px,1.2vw,20px)] text-content">{item.title}</strong>
+                    <span className="text-[clamp(14px,1vw,17px)] text-content-muted">{item.description}</span>
                   </span>
                 </div>
               </SpotlightCard>
@@ -112,10 +113,10 @@ const ServiciosPage: React.FC = () => {
 
       <section id="servicios">
         <div className="container-site">
-          <Reveal className="mb-12 max-w-[680px]">
+          <Reveal className="mb-12 max-w-[1100px]">
             <h2 className="font-extrabold text-content">{SERVICIOS.linesTitle}</h2>
           </Reveal>
-          <Reveal className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-5">
+          <Reveal className={cn(balancedGrid(SERVICE_LINES.length, { max: 3, mid: 1 }), 'gap-5')}>
             {SERVICE_LINES.map((line) => (
               <SpotlightCard key={line.slug} className="group rounded-[22px]">
                 <AppLink to={line.path} className="flex h-full flex-col gap-5 p-6 text-content no-underline">
@@ -125,9 +126,9 @@ const ServiciosPage: React.FC = () => {
                       <Icon name={line.icon} />
                     </span>
                     <span className="flex flex-col gap-2">
-                      <span className="text-[21px] font-bold leading-tight">{line.title}</span>
+                      <span className="text-[clamp(21px,1.6vw,28px)] font-bold leading-tight">{line.title}</span>
                       <span className="text-base leading-relaxed text-content-muted">{line.description}</span>
-                      <span className="link-underline inline-flex items-center gap-1.5 self-start text-[15px] font-bold text-accent-text">
+                      <span className="link-underline inline-flex items-center gap-1.5 self-start text-[clamp(15px,1.05vw,18px)] font-bold text-accent-text">
                         {SERVICIOS.linesCta}
                         <span aria-hidden="true" className="transition-transform duration-long ease-emphasis group-hover:translate-x-1">
                           →
@@ -143,7 +144,7 @@ const ServiciosPage: React.FC = () => {
       </section>
 
       <section id="cotizacion">
-        <div className="container-site grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] items-center gap-14">
+        <div className="container-site grid grid-cols-1 items-center gap-x-16 gap-y-10 min-[1000px]:grid-cols-2">
           <Reveal className="flex flex-col gap-[18px]">
             <h2 className="font-extrabold text-content">{SERVICIOS.quoteTitle}</h2>
             <QuoteButton className="self-start">{SERVICIOS.quoteCta}</QuoteButton>

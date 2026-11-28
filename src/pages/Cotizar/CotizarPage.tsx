@@ -86,7 +86,7 @@ const Option: React.FC<OptionProps> = ({ option, selected, multi, compact, recom
       )}
     />
     <span className="min-w-0 flex-1">
-      <span className={cn('block font-bold text-content', compact ? 'text-[15px] leading-snug' : 'text-base')}>{option.label}</span>
+      <span className={cn('block font-bold text-content', compact ? 'text-[clamp(15px,1.05vw,18px)] leading-snug' : 'text-base')}>{option.label}</span>
       {option.desc && (
         <span className={cn('mt-1 block font-normal leading-snug text-content-muted', compact ? 'text-[13px]' : 'text-sm')}>
           {option.desc}
@@ -111,7 +111,7 @@ const Question: React.FC<{ title: string; hint?: string; optional?: boolean; chi
   const id = useId();
   return (
     <div role="group" aria-labelledby={id} className="flex flex-col">
-      <h2 id={id} className="flex flex-wrap items-center gap-3 text-[clamp(1.375rem,2.6vw,1.875rem)] font-extrabold text-content">
+      <h2 id={id} className="flex flex-wrap items-center gap-3 text-[clamp(1.5rem,2.6vw,2.75rem)] font-extrabold text-content">
         {title}
         {optional && (
           <span className="rounded-full border border-line-strong px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.08em] text-content-muted">
@@ -119,7 +119,7 @@ const Question: React.FC<{ title: string; hint?: string; optional?: boolean; chi
           </span>
         )}
       </h2>
-      {hint && <p className="mt-2 text-[15px] text-content-muted">{hint}</p>}
+      {hint && <p className="mt-2 text-[clamp(15px,1.05vw,18px)] text-content-muted">{hint}</p>}
       <div className="mt-6">{children}</div>
     </div>
   );
@@ -208,7 +208,7 @@ const CotizarPage: React.FC = () => {
             <span aria-hidden="true"> / </span>
             <span aria-current="page" className="text-content">{COTIZAR_META.name}</span>
           </nav>
-          <h1 className="max-w-[820px] animate-rise text-[clamp(2.25rem,4.6vw,3.625rem)] font-extrabold text-content [animation-delay:150ms]">
+          <h1 className="max-w-[1100px] animate-rise text-h1 font-extrabold text-content [animation-delay:150ms]">
             {COTIZADOR.title[0]}
             <span className="text-gradient-pan animate-gradient-pan">{COTIZADOR.title[1]}</span>
           </h1>
@@ -354,12 +354,12 @@ const CotizarPage: React.FC = () => {
                     <div className="flex flex-col gap-6">
                       <div className="plan-featured flex flex-col gap-3.5 rounded-3xl border-2 border-transparent bg-surface-raised/70 p-[clamp(24px,4vw,40px)]">
                         <p className="text-sm font-bold text-accent-text">{COTIZADOR.recommendLabel}</p>
-                        <p className="text-gradient-pan animate-gradient-pan text-[clamp(2.25rem,5vw,3.5rem)] font-black leading-none">{result.plan}</p>
-                        <p className="text-[17px] leading-relaxed text-content-muted">{result.description}</p>
+                        <p className="text-gradient-pan animate-gradient-pan text-h1 font-black leading-none">{result.plan}</p>
+                        <p className="text-[clamp(17px,1.2vw,20px)] leading-relaxed text-content-muted">{result.description}</p>
                         {result.reasons.length > 0 && (
                           <div className="mt-1 border-t border-accent/20 pt-4">
                             <p className="mb-2 text-sm font-bold text-content">{COTIZADOR.whyTitle}</p>
-                            <ul className="check-list m-0 flex list-none flex-col gap-2.5 p-0 text-[15px] text-content-muted">
+                            <ul className="check-list m-0 flex list-none flex-col gap-2.5 p-0 text-[clamp(15px,1.05vw,18px)] text-content-muted">
                               {result.reasons.map((reason) => (
                                 <li key={reason}>{reason}</li>
                               ))}
@@ -369,13 +369,13 @@ const CotizarPage: React.FC = () => {
                       </div>
                       <div className="glass flex flex-col gap-2.5 rounded-[18px] p-6">
                         <p className="font-bold text-content">{COTIZADOR.summaryTitle}</p>
-                        <ul className="check-list m-0 flex list-none flex-col gap-3 p-0 text-[15px] text-content">
+                        <ul className="check-list m-0 flex list-none flex-col gap-3 p-0 text-[clamp(15px,1.05vw,18px)] text-content">
                           {summary.map((line) => (
                             <li key={line} className="break-words">{line}</li>
                           ))}
                         </ul>
                       </div>
-                      <p className="text-[15px] leading-relaxed text-content-muted">{COTIZADOR.priceNote}</p>
+                      <p className="text-[clamp(15px,1.05vw,18px)] leading-relaxed text-content-muted">{COTIZADOR.priceNote}</p>
                       <div className="flex flex-wrap gap-3">
                         <Button href={whatsappUrl(whatsappSummary(answers))} target="_blank" rel="noopener noreferrer" size="lg">
                           {COTIZADOR.sendWhatsapp}
@@ -390,7 +390,7 @@ const CotizarPage: React.FC = () => {
                           setAnswers(EMPTY_ANSWERS);
                           setStep(1);
                         }}
-                        className="link-underline self-start border-0 bg-transparent p-0 text-[15px] font-bold text-accent-text"
+                        className="link-underline self-start border-0 bg-transparent p-0 text-[clamp(15px,1.05vw,18px)] font-bold text-accent-text"
                       >
                         {COTIZADOR.restart}
                       </button>
@@ -415,7 +415,7 @@ const CotizarPage: React.FC = () => {
           <Reveal className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-3">
             {COTIZADOR.trust.map((item) => (
               <div key={item.title} className="glass rounded-2xl px-5 py-[18px]">
-                <strong className="block text-[15px] text-content">{item.title}</strong>
+                <strong className="block text-[clamp(15px,1.05vw,18px)] text-content">{item.title}</strong>
                 <span className="text-sm text-content-muted">{item.text}</span>
               </div>
             ))}

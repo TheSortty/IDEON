@@ -17,10 +17,10 @@ interface PageHeroProps {
 // Hero de las páginas internas: migas, H1, botones y una ilustración. Entra
 // con `animate-rise` (CSS), sin esperar al JS, porque es lo primero que se ve.
 const PageHero: React.FC<PageHeroProps> = ({ crumbs, title, actions, visual }) => (
-  <section className="pb-[72px] pt-[72px]">
-    <div className="container-site grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] items-center gap-16">
-      <div className="flex flex-col gap-6">
-        <nav aria-label="Ruta" className="animate-rise text-sm text-content-muted">
+  <section className="pb-[clamp(48px,5vw,96px)] pt-[clamp(48px,5vw,96px)]">
+    <div className="container-site grid grid-cols-1 items-center gap-[clamp(40px,4vw,80px)] min-[1000px]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <div className="flex flex-col gap-[clamp(20px,2vw,32px)]">
+        <nav aria-label="Ruta" className="animate-rise text-[clamp(14px,0.95vw,17px)] text-content-muted">
           {crumbs.map((crumb, i) => (
             <React.Fragment key={crumb.label}>
               {i > 0 && <span aria-hidden="true"> / </span>}

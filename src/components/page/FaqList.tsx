@@ -12,13 +12,19 @@ interface FaqListProps {
 // Preguntas con <details>: se abren sin JS y el texto está en el HTML (lo
 // lee Google). Las mismas preguntas van al JSON-LD de la página (FAQPage).
 const FaqList: React.FC<FaqListProps> = ({ id, title, faqs }) => (
+  // Título a la izquierda (queda fijo al bajar) y preguntas a la derecha:
+  // aprovecha el ancho sin estirar cada respuesta a 1600px.
   <section id={id} className="pb-[120px]">
-    <Reveal className="mx-auto flex max-w-[880px] flex-col gap-3 px-6">
-      <h2 className="mb-3 text-[clamp(1.625rem,3vw,2.25rem)] font-extrabold text-content">{title}</h2>
-      {faqs.map((faq) => (
-        <FaqItem key={faq.question} faq={faq} />
-      ))}
-    </Reveal>
+    <div className="container-site grid items-start gap-x-16 gap-y-8 min-[1000px]:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+      <Reveal className="pinned-intro">
+        <h2 className="font-extrabold text-content">{title}</h2>
+      </Reveal>
+      <Reveal className="flex flex-col gap-3">
+        {faqs.map((faq) => (
+          <FaqItem key={faq.question} faq={faq} />
+        ))}
+      </Reveal>
+    </div>
   </section>
 );
 

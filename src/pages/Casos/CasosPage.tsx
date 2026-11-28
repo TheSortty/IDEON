@@ -19,7 +19,7 @@ const CasosPage: React.FC = () => {
             <span aria-hidden="true"> / </span>
             <span aria-current="page" className="text-content">{CASOS_META.name}</span>
           </nav>
-          <h1 className="max-w-[860px] animate-rise font-extrabold text-content [animation-delay:150ms]">
+          <h1 className="max-w-[1200px] animate-rise font-extrabold text-content [animation-delay:150ms]">
             {CASOS.title[0]}
             <span className="text-gradient-pan animate-gradient-pan">{CASOS.title[1]}</span>
           </h1>
@@ -31,8 +31,8 @@ const CasosPage: React.FC = () => {
           <ProjectsCarousel />
           <Reveal className="flex flex-wrap items-center justify-between gap-6 rounded-[28px] border-2 border-dashed border-accent/45 bg-accent/5 p-[clamp(32px,5vw,48px)]">
             <div className="max-w-[620px]">
-              <h2 className="mb-2.5 text-[clamp(1.5rem,2.8vw,2.125rem)] font-extrabold text-content">{CASOS.nextTitle}</h2>
-              <p className="text-[17px] leading-relaxed text-content-muted">{CASOS.nextText}</p>
+              <h2 className="mb-2.5 text-h2 font-extrabold text-content">{CASOS.nextTitle}</h2>
+              <p className="text-[clamp(17px,1.2vw,20px)] leading-relaxed text-content-muted">{CASOS.nextText}</p>
             </div>
             <QuoteButton size="lg">{CASOS.nextCta}</QuoteButton>
           </Reveal>

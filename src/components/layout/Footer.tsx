@@ -25,7 +25,7 @@ const Footer: React.FC = () => {
 
   return (
     <footer className="themed-surface relative border-t border-line bg-surface-base">
-      <div className="container-site flex flex-col gap-12 pb-8 pt-[72px]">
+      <div className="container-site flex flex-col gap-12 pb-[calc(32px+env(safe-area-inset-bottom,0px))] pt-[72px]">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col gap-4">
             <Link
@@ -120,12 +120,6 @@ const Footer: React.FC = () => {
             </Link>
           </div>
         </div>
-      </div>
-
-      {/* "IDEON" gigante calado al final. Decorativo: el nombre ya está en el
-          logo de arriba. 11vw entra siempre en el ancho (no desborda). */}
-      <div className="container-site overflow-hidden pb-[calc(16px+env(safe-area-inset-bottom,0px))]" aria-hidden="true">
-        <span className="footer-word">IDEON</span>
       </div>
     </footer>
   );

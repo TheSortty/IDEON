@@ -9,6 +9,8 @@ import PageShell from '../../components/page/PageShell';
 import QuoteButton from '../../components/page/QuoteButton';
 import { useServicePageSeo } from '../../components/page/servicePageSeo';
 import { CASE_COPY, CASE_STUDIES, CASOS_META, type CaseStudy } from '../../constants/cases';
+import { balancedGrid } from '../../lib/grid';
+import { cn } from '../../lib/cn';
 
 /** Página de un caso. Las tres (Home, Under Club, Corralcoop) usan esta plantilla. */
 const CaseStudyPage: React.FC<{ study: CaseStudy }> = ({ study }) => {
@@ -33,7 +35,7 @@ const CaseStudyPage: React.FC<{ study: CaseStudy }> = ({ study }) => {
               {study.title[0]}
               <span className="text-gradient-pan animate-gradient-pan">{study.title[1]}</span>
             </h1>
-            <p className="max-w-[720px] animate-rise text-xl leading-relaxed text-content-muted [animation-delay:300ms]">{study.lead}</p>
+            <p className="max-w-[1100px] animate-rise text-xl leading-relaxed text-content-muted [animation-delay:300ms]">{study.lead}</p>
           </div>
         </header>
 
@@ -77,7 +79,7 @@ const CaseStudyPage: React.FC<{ study: CaseStudy }> = ({ study }) => {
             <Reveal>
               <h2 className="mb-8 font-extrabold text-content">{study.galleryTitle}</h2>
             </Reveal>
-            <Reveal className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,360px),1fr))] gap-5">
+            <Reveal className={cn(balancedGrid(study.gallery.length, { max: 3 }), 'gap-5')}>
               {study.gallery.map((shot) => (
                 <figure key={shot.title} className="group m-0 flex flex-col gap-3">
                   <div className="overflow-hidden rounded-[18px] border border-line-strong">
@@ -87,7 +89,7 @@ const CaseStudyPage: React.FC<{ study: CaseStudy }> = ({ study }) => {
                       className="h-[280px] object-top transition-transform duration-[1000ms] ease-emphasis group-hover:scale-105"
                     />
                   </div>
-                  <figcaption className="text-[15px] text-content-muted">
+                  <figcaption className="text-[clamp(15px,1.05vw,18px)] text-content-muted">
                     <strong className="text-content">{shot.title}</strong> {shot.caption}
                   </figcaption>
                 </figure>
@@ -101,14 +103,14 @@ const CaseStudyPage: React.FC<{ study: CaseStudy }> = ({ study }) => {
         <Reveal className="container-site grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] gap-5">
           <SpotlightCard className="plan-featured overflow-visible rounded-[28px] border-2 border-transparent bg-surface-raised/70 p-[clamp(32px,4vw,48px)]">
             <div className="flex flex-col justify-center gap-[18px]">
-              <h2 className="text-[clamp(1.5rem,2.8vw,2.125rem)] font-extrabold text-content">{CASE_COPY.similarTitle}</h2>
+              <h2 className="text-h2 font-extrabold text-content">{CASE_COPY.similarTitle}</h2>
               <QuoteButton size="lg" className="self-start">{CASE_COPY.similarCta}</QuoteButton>
             </div>
           </SpotlightCard>
           <SpotlightCard className="rounded-[28px]">
             <Link to={next.meta.path} className="group flex h-full flex-col justify-center gap-2.5 p-[clamp(32px,4vw,48px)] text-content no-underline">
               <span className="text-sm text-content-muted">{CASE_COPY.nextLabel}</span>
-              <span className="text-[clamp(1.5rem,2.8vw,2.125rem)] font-extrabold">
+              <span className="text-h2 font-extrabold">
                 {next.meta.name}{' '}
                 <span aria-hidden="true" className="inline-block text-accent transition-transform duration-long ease-emphasis group-hover:translate-x-1.5">→</span>
               </span>
