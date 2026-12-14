@@ -64,6 +64,8 @@ const ProjectsCarousel: React.FC = () => {
           'relative grid overflow-hidden rounded-[32px] border border-brand-text-primary/10 shadow-[0_40px_90px_-30px_rgb(0_0_0/0.6)]',
           paused && 'is-paused',
         )}
+        // Patrón de carrusel de WAI-ARIA: aria-label no vale en un div sin rol.
+        role="region"
         aria-roledescription="carrusel"
         aria-label="Proyectos de IDEON"
         onMouseEnter={() => setPaused(true)}

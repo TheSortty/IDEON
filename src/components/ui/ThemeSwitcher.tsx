@@ -131,6 +131,7 @@ const PullCord: React.FC<{ color: string; onPull: () => void }> = ({ color, onPu
         className="-my-[18px] flex h-11 w-11 cursor-grab items-center justify-center active:cursor-grabbing"
       >
         <motion.span
+          tabIndex={-1}
           className="block h-2 w-2 rounded-full transition-colors duration-500"
           style={{ backgroundColor: color }}
           animate={{ scale: near ? 1.6 : 1, boxShadow: near ? `0 0 12px ${color}` : `0 0 0px ${color}` }}
