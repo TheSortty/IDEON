@@ -115,6 +115,10 @@ const PullCord: React.FC<{ color: string; onPull: () => void }> = ({ color, onPu
       {/* Área de toque grande (44 × 44) con la cuenta visible en el centro. */}
       <motion.div
         aria-hidden="true"
+        // framer-motion le pone tabindex=0 por el onTap; un elemento
+        // aria-hidden no puede estar en el orden de tabulación. Con teclado
+        // el tema se cambia desde el botón del foco.
+        tabIndex={-1}
         drag="y"
         dragConstraints={{ top: 0, bottom: CORD_TRAVEL }}
         dragElastic={0.3}
