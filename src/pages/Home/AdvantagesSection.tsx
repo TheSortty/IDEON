@@ -1,5 +1,6 @@
 import React from 'react';
 import Reveal from '../../components/ui/Reveal';
+import SpotlightCard from '../../components/ui/SpotlightCard';
 import { ADVANTAGES, type AdvantageIcon } from '../../constants/home';
 
 const iconProps = {
@@ -42,10 +43,10 @@ const ICONS: Record<AdvantageIcon, React.ReactNode> = {
 };
 
 /**
- * Diferenciales: 4 tarjetas a todo el ancho del contenedor. Mismo registro
- * limpio que el resto del Inicio (decisión 14/12/2026): fondo del tema,
- * tarjetas lisas como las del proceso, sin brillo que siga al mouse ni borde
- * que se ilumine (le quitaban legibilidad al texto).
+ * Diferenciales: 4 tarjetas a todo el ancho del contenedor, sobre el fondo
+ * del tema. Son las mismas SpotlightCard de /servicios/ ("Todo a tu
+ * nombre"): vidrio con una luz suave del acento que sigue al cursor
+ * (decisión 14/12/2026).
  */
 const AdvantagesSection: React.FC = () => {
   const [before, first, middle, second, after] = ADVANTAGES.title;
@@ -68,17 +69,18 @@ const AdvantagesSection: React.FC = () => {
         <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 min-[640px]:grid-cols-2 min-[1100px]:grid-cols-4">
           {ADVANTAGES.items.map((item, i) => (
             <li key={item.title} className="flex">
-              <Reveal
-                index={i}
-                className="flex w-full flex-col gap-4 rounded-[24px] border border-line bg-surface-raised p-[clamp(24px,2.4vw,36px)] shadow-[var(--shadow-card)] min-[1100px]:min-h-[320px]"
-              >
-                <span className="flex h-12 w-12 items-center justify-center rounded-[14px] border border-accent/35 bg-accent/15 text-accent">
-                  {ICONS[item.icon]}
-                </span>
-                <h3 className="mt-auto pt-6 text-[clamp(21px,1.6vw,26px)] font-extrabold leading-tight text-content">
-                  {item.title}
-                </h3>
-                <p className="text-base leading-relaxed text-content-muted">{item.description}</p>
+              <Reveal index={i} className="flex w-full">
+                <SpotlightCard className="w-full rounded-[24px] p-[clamp(24px,2.4vw,36px)]">
+                  <div className="flex h-full flex-col gap-4 min-[1100px]:min-h-[248px]">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-[14px] border border-accent/35 bg-accent/15 text-accent">
+                      {ICONS[item.icon]}
+                    </span>
+                    <h3 className="mt-auto pt-6 text-[clamp(21px,1.6vw,26px)] font-extrabold leading-tight text-content">
+                      {item.title}
+                    </h3>
+                    <p className="text-base leading-relaxed text-content-muted">{item.description}</p>
+                  </div>
+                </SpotlightCard>
               </Reveal>
             </li>
           ))}

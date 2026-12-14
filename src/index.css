@@ -109,7 +109,7 @@
     --shadow-card: none;
     /* Partículas del fondo: canales RGB, el canvas les suma la opacidad. */
     --particle: 161 0 194;
-    --particle-alpha: 0.35;
+    --particle-alpha: 0.55;
     /* Franja del hero y bandas de sección. */
     --hero-band: rgb(255 255 255 / 0.55);
     /* Lamparita: en claro, el amarillo puro no se ve sobre blanco; se usa un
@@ -211,7 +211,7 @@
     --popover: rgb(18 8 56);
     --shadow-card: 0 26px 50px -22px rgb(0 0 0 / 0.75);
     --particle: 212 0 255;
-    --particle-alpha: 0.55;
+    --particle-alpha: 0.75;
     --hero-band: rgb(4 0 18 / 0.5);
     --lamp-off: var(--lamp-lilac);
     --lamp-warm: var(--lamp-amber);

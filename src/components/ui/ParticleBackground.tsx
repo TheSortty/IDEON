@@ -11,9 +11,9 @@ interface Particle {
 }
 
 /** Distancia (px) a la que dos partículas se unen con una línea. */
-const LINK_DISTANCE = 140;
+const LINK_DISTANCE = 150;
 /** Radio (px) en el que las partículas tiran una línea hacia el cursor. */
-const MOUSE_DISTANCE = 180;
+const MOUSE_DISTANCE = 220;
 
 /**
  * Fondo de partículas conectadas, con líneas hacia el cursor (como en el
@@ -60,14 +60,14 @@ const ParticleBackground: React.FC = () => {
                 y: Math.random() * height,
                 vx: (Math.random() - 0.5) * 0.3,
                 vy: (Math.random() - 0.5) * 0.3,
-                size: 0.8 + Math.random() * 1.6,
-                alpha: baseAlpha * (0.5 + Math.random() * 0.5),
+                size: 1.4 + Math.random() * 1.8,
+                alpha: Math.min(1, baseAlpha * (0.75 + Math.random() * 0.5)),
             }));
         };
 
         const draw = () => {
             ctx.clearRect(0, 0, width, height);
-            ctx.lineWidth = 0.8;
+            ctx.lineWidth = 1.1;
 
             for (let i = 0; i < particles.length; i++) {
                 const p = particles[i];
@@ -83,7 +83,7 @@ const ParticleBackground: React.FC = () => {
                     const q = particles[j];
                     const d = Math.hypot(p.x - q.x, p.y - q.y);
                     if (d < LINK_DISTANCE) {
-                        ctx.strokeStyle = `rgba(${rgb}, ${(0.28 * baseAlpha * (1 - d / LINK_DISTANCE)).toFixed(3)})`;
+                        ctx.strokeStyle = `rgba(${rgb}, ${(0.75 * baseAlpha * (1 - d / LINK_DISTANCE)).toFixed(3)})`;
                         ctx.beginPath();
                         ctx.moveTo(p.x, p.y);
                         ctx.lineTo(q.x, q.y);
@@ -93,7 +93,7 @@ const ParticleBackground: React.FC = () => {
 
                 const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
                 if (md < MOUSE_DISTANCE) {
-                    ctx.strokeStyle = `rgba(${rgb}, ${(0.5 * baseAlpha * (1 - md / MOUSE_DISTANCE)).toFixed(3)})`;
+                    ctx.strokeStyle = `rgba(${rgb}, ${Math.min(1, 1.4 * baseAlpha * (1 - md / MOUSE_DISTANCE)).toFixed(3)})`;
                     ctx.beginPath();
                     ctx.moveTo(p.x, p.y);
                     ctx.lineTo(mouse.x, mouse.y);
