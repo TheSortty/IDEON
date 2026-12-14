@@ -28,13 +28,18 @@ const CardBody: React.FC<{ item: FeaturedCase; linked: boolean }> = ({ item, lin
           decoding="async"
           className="h-full w-full object-cover object-top opacity-90"
         />
-        <span className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/35 to-black/85" />
+        {/* Oscurecida para que el nombre grande se lea encima. */}
+        <span className="absolute inset-0 bg-black/45" />
+        <span className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/20 to-black/80" />
       </span>
     )}
-    {/* Nombre gigante calado (solo contorno), detrás del contenido. */}
-    <span aria-hidden="true" className={cn('case-outline glow-bg', item.cover && '!text-white/20')}>
-      {item.name}
-    </span>
+    {/* Nombre gigante calado (solo contorno) detrás del contenido: solo sin
+        portada; sobre la captura ensuciaba la imagen. */}
+    {!item.cover && (
+      <span aria-hidden="true" className="case-outline glow-bg">
+        {item.name}
+      </span>
+    )}
     {linked && (
       <span
         aria-hidden="true"
@@ -47,7 +52,7 @@ const CardBody: React.FC<{ item: FeaturedCase; linked: boolean }> = ({ item, lin
       {item.upcoming && (
         <span className="case-chip self-start rounded-full px-3.5 py-1.5 text-sm font-bold">{CASES.upcomingBadge}</span>
       )}
-      <strong className="text-[clamp(28px,2.6vw,44px)] font-black leading-none tracking-[-0.03em]">{item.name}</strong>
+      <strong className="text-[clamp(34px,3.4vw,60px)] font-black leading-[0.95] tracking-[-0.035em]">{item.name}</strong>
       <span className="case-tag text-base">{item.tagline}</span>
     </span>
   </>

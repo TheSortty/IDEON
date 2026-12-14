@@ -190,6 +190,7 @@ const PATHS = {
   plus: <path d="M12 5v14M5 12h14" />,
   chevronDown: <path d="m6 9 6 6 6-6" />,
   arrowUpRight: <path d="M7 17 17 7M8 7h9v9" />,
+  arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
   check: <path d="M20 6 9 17l-5-5" />,
 } as const;
 

@@ -22,22 +22,6 @@ export const HERO = {
   secondaryCta: 'Ver proyectos',
 } as const;
 
-// Divisor: la palabra que rota. La lista completa va en el aria-label (los
-// lectores de pantalla no ven la animación).
-export const ROTATOR = {
-  label: 'Páginas web, tiendas online, sistemas de gestión, oficina virtual, campus virtuales, CRM/ERP, sistemas de turnos y más.',
-  words: [
-    'Páginas web',
-    'Tiendas online',
-    'Sistemas de gestión',
-    'Oficina virtual',
-    'Campus virtuales',
-    'CRM/ERP',
-    'Sistemas de turnos',
-    'Y más...',
-  ],
-} as const;
-
 export const PROCESS = {
   titleStart: 'De la idea al sistema completo,',
   titleHighlight: 'en 4 pasos.',
@@ -105,7 +89,7 @@ export interface FeaturedCase {
   path?: string;
   /** Sitio real: destino mientras la página del caso no exista. */
   url?: string;
-  /** Portada en /public/casos/portadas (sin sufijo de tamaño). Solo Home. */
+  /** Portada en /public/casos/portadas (sin sufijo de tamaño): todos los destacados tienen una. */
   cover?: string;
   coverAlt?: string;
   /** En desarrollo: muestra "Próximamente" y no es un link. */
@@ -127,10 +111,45 @@ export const CASES = {
       cover: '/casos/portadas/home',
       coverAlt: 'Web institucional de Home, escuela de coaching',
     },
-    { name: 'Under Club', tagline: 'Club de eventos · Sistema a medida', theme: 't-under', monogram: 'U', path: '/casos/under-club/', url: 'https://underclub.com.ar' },
-    { name: 'Corralcoop', tagline: 'Cooperativa de agua · Portal de autogestión', theme: 't-corral', monogram: 'C', path: '/casos/corralcoop/', url: 'https://corralcoop.com' },
-    { name: 'AM Suministros', tagline: 'Ferretería industrial · Página web', theme: 't-am', monogram: 'AM', path: '/casos/am-suministros/', url: 'https://amsuministros.com' },
-    { name: 'Borea', tagline: 'Tienda de carteras · En desarrollo', theme: 't-borea', monogram: 'B', upcoming: true },
+    {
+      name: 'Under Club',
+      tagline: 'Club de eventos · Sistema a medida',
+      theme: 't-under',
+      monogram: 'U',
+      path: '/casos/under-club/',
+      url: 'https://underclub.com.ar',
+      cover: '/casos/portadas/under-club',
+      coverAlt: 'Web de Under Club, club de música electrónica',
+    },
+    {
+      name: 'Corralcoop',
+      tagline: 'Cooperativa de agua · Portal de autogestión',
+      theme: 't-corral',
+      monogram: 'C',
+      path: '/casos/corralcoop/',
+      url: 'https://corralcoop.com',
+      cover: '/casos/portadas/corralcoop',
+      coverAlt: 'Portal de autogestión de la Cooperativa Corralcoop',
+    },
+    {
+      name: 'AM Suministros',
+      tagline: 'Ferretería industrial · Página web',
+      theme: 't-am',
+      monogram: 'AM',
+      path: '/casos/am-suministros/',
+      url: 'https://amsuministros.com',
+      cover: '/casos/portadas/am-suministros',
+      coverAlt: 'Web de AM Suministros, ferretería industrial de Mendoza',
+    },
+    {
+      name: 'BB Tattoo',
+      tagline: 'Estudio de tatuajes · Página web',
+      theme: 't-bb',
+      monogram: 'BB',
+      cover: '/casos/portadas/bb-tattoo',
+      coverAlt: 'Web de BB Tattoo, estudio de tatuajes',
+      upcoming: true,
+    },
   ] satisfies readonly FeaturedCase[],
 } as const;
 

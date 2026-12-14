@@ -1,6 +1,5 @@
 import React from 'react';
 import Reveal from '../../components/ui/Reveal';
-import GlowCard from '../../components/ui/GlowCard';
 import { ADVANTAGES, type AdvantageIcon } from '../../constants/home';
 
 const iconProps = {
@@ -43,21 +42,20 @@ const ICONS: Record<AdvantageIcon, React.ReactNode> = {
 };
 
 /**
- * Diferenciales: 4 tarjetas a todo el ancho del contenedor, sobre una franja
- * oscura de borde a borde. La franja es oscura en los dos temas (superficie
- * de marca), así que el texto va en los claros de la marca. Al pasar el mouse
- * cada tarjeta se eleva 6 px, el borde pasa a magenta sólido y aparece el
- * brillo interno que sigue al cursor.
+ * Diferenciales: 4 tarjetas a todo el ancho del contenedor. Mismo registro
+ * limpio que el resto del Inicio (decisión 14/12/2026): fondo del tema,
+ * tarjetas lisas como las del proceso, sin brillo que siga al mouse ni borde
+ * que se ilumine (le quitaban legibilidad al texto).
  */
 const AdvantagesSection: React.FC = () => {
   const [before, first, middle, second, after] = ADVANTAGES.title;
 
   return (
-    <section className="bg-brand-background text-brand-text-primary">
+    <section>
       <div className="container-site">
         <Reveal className="section-head">
           <div>
-            <h2 className="title-section text-brand-text-primary">
+            <h2 className="title-section text-content">
               {before}
               <span className="text-gradient">{first}</span>
               {middle}
@@ -65,21 +63,22 @@ const AdvantagesSection: React.FC = () => {
               {after}
             </h2>
           </div>
-          <p className="measure text-[clamp(17px,1.35vw,22px)] leading-relaxed text-brand-text-secondary">{ADVANTAGES.support}</p>
+          <p className="measure text-[clamp(17px,1.35vw,22px)] leading-relaxed text-content-muted">{ADVANTAGES.support}</p>
         </Reveal>
         <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 min-[640px]:grid-cols-2 min-[1100px]:grid-cols-4">
           {ADVANTAGES.items.map((item, i) => (
             <li key={item.title} className="flex">
-              <Reveal index={i} className="flex w-full">
-                <GlowCard className="flex w-full flex-col gap-4 rounded-[24px] border border-brand-text-primary/10 bg-brand-surface/60 p-[clamp(24px,2.4vw,36px)] min-[1100px]:min-h-[320px]">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-[14px] border border-brand-primary/40 bg-brand-primary/15 text-brand-primary">
-                    {ICONS[item.icon]}
-                  </span>
-                  <h3 className="mt-auto pt-6 text-[clamp(21px,1.6vw,26px)] font-extrabold leading-tight text-brand-text-primary">
-                    {item.title}
-                  </h3>
-                  <p className="text-base leading-relaxed text-brand-text-secondary">{item.description}</p>
-                </GlowCard>
+              <Reveal
+                index={i}
+                className="flex w-full flex-col gap-4 rounded-[24px] border border-line bg-surface-raised p-[clamp(24px,2.4vw,36px)] shadow-[var(--shadow-card)] min-[1100px]:min-h-[320px]"
+              >
+                <span className="flex h-12 w-12 items-center justify-center rounded-[14px] border border-accent/35 bg-accent/15 text-accent">
+                  {ICONS[item.icon]}
+                </span>
+                <h3 className="mt-auto pt-6 text-[clamp(21px,1.6vw,26px)] font-extrabold leading-tight text-content">
+                  {item.title}
+                </h3>
+                <p className="text-base leading-relaxed text-content-muted">{item.description}</p>
               </Reveal>
             </li>
           ))}

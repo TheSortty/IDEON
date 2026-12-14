@@ -499,50 +499,6 @@
     background: linear-gradient(180deg, transparent 0%, var(--band) 14%, var(--band) 86%, transparent 100%);
   }
 
-  /* Haz del divisor: línea con una luz que la recorre (loop CSS). */
-  .beam {
-    position: relative;
-    width: min(1100px, 100%);
-    height: 2px;
-    border-radius: 9999px;
-    background: linear-gradient(90deg, transparent, rgb(var(--accent) / 0.55) 20%, rgb(var(--accent) / 0.55) 80%, transparent);
-  }
-  .beam::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: 180px;
-    height: 6px;
-    margin-top: -3px;
-    border-radius: 9999px;
-    background: radial-gradient(closest-side, rgb(var(--white)), rgb(var(--accent)) 45%, transparent);
-    animation: beam-run 4.5s var(--ease-emphasis) infinite;
-  }
-  .beam-reverse::before {
-    animation-name: beam-run-reverse;
-    animation-delay: 1.2s;
-  }
-
-  /* Palabra que rota: una ventana de 1 línea y una pista que sube. */
-  .rotator {
-    display: inline-block;
-    height: 1.15em;
-    overflow: hidden;
-    vertical-align: bottom;
-  }
-  .rotator-track {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    animation: rotate-words 20s var(--ease-emphasis) infinite;
-  }
-  .rotator-track > span {
-    display: block;
-    height: 1.15em;
-    line-height: 1.15em;
-  }
-
   /* Paneles de casos que se expanden al pasar el mouse. En celular son
      filas fijas (el hover no existe). */
   .peek-panel {
@@ -1091,6 +1047,9 @@
     opacity: 0;
     transition: opacity 300ms var(--ease-out);
   }
+  /* Casos: sin la luz blanca que sigue al mouse (sobre las portadas le
+     quitaba legibilidad al nombre). Queda la inclinación. */
+  .case-card::before { display: none; }
   .glow-card > * { z-index: 2; }
   .glow-card > :not(.absolute):not(.glow-bg) { position: relative; }
   .glow-card > .glow-bg { position: absolute; z-index: 0; }
@@ -1163,24 +1122,27 @@
     .cases-grid > :nth-child(n + 4) { grid-column: span 3; }
   }
 
-  /* Cierre: fila de contactos separados por líneas finas. */
+  /* Cierre: contactos en recuadros redondeados (como el resto de las
+     tarjetas del sitio), no separados por líneas. */
   .contact-row {
     display: grid;
+    gap: var(--s-3);
     grid-template-columns: minmax(0, 1fr);
-    border-top: 1px solid rgb(var(--ivory) / 0.18);
   }
   .contact-row > * {
-    padding: var(--s-5) 0;
-    border-bottom: 1px solid rgb(var(--ivory) / 0.18);
+    display: flex;
+    align-items: center;
+    min-height: 76px;
+    padding: var(--s-4) var(--s-5);
+    border-radius: 20px;
+    border: 1px solid rgb(var(--ivory) / 0.14);
+    background: rgb(var(--ivory) / 0.06);
   }
   @media (min-width: 640px) {
     .contact-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .contact-row > :nth-child(2n) { padding-left: var(--s-5); border-left: 1px solid rgb(var(--ivory) / 0.18); }
   }
   @media (min-width: 1100px) {
     .contact-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .contact-row > * { border-bottom: 0; padding-left: var(--s-5); border-left: 1px solid rgb(var(--ivory) / 0.18); }
-    .contact-row > :first-child { padding-left: 0; border-left: 0; }
   }
 
   /* Header: transparente sobre el inicio, sólido con desenfoque al bajar,
@@ -1231,33 +1193,6 @@
   }
 }
 
-/* Keyframes que usan clases de CSS propias (.beam, .rotator-track). Las que
-   se usan como utilidad `animate-*` viven en tailwind.config.cjs. */
-@keyframes beam-run {
-  0% { left: -180px; opacity: 0; }
-  10%, 90% { opacity: 1; }
-  100% { left: 100%; opacity: 0; }
-}
-
-@keyframes beam-run-reverse {
-  0% { left: 100%; opacity: 0; }
-  10%, 90% { opacity: 1; }
-  100% { left: -180px; opacity: 0; }
-}
-
-/* 8 palabras + la primera repetida al final, para que la vuelta no se vea. */
-@keyframes rotate-words {
-  0%, 10.5% { transform: translateY(0); }
-  12.5%, 23% { transform: translateY(-1.15em); }
-  25%, 35.5% { transform: translateY(-2.3em); }
-  37.5%, 48% { transform: translateY(-3.45em); }
-  50%, 60.5% { transform: translateY(-4.6em); }
-  62.5%, 73% { transform: translateY(-5.75em); }
-  75%, 85.5% { transform: translateY(-6.9em); }
-  87.5%, 98% { transform: translateY(-8.05em); }
-  100% { transform: translateY(-9.2em); }
-}
-
 /* Ángulo animable del borde giratorio del plan destacado. */
 @property --ang {
   syntax: '<angle>';
@@ -1305,6 +1240,15 @@
 @keyframes mask-up { from { transform: translate3d(0, 105%, 0); } to { transform: none; } }
 
 @keyframes progress-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Mini ilustraciones de /servicios/: quietas y armadas hasta que el mouse
+   pasa por la tarjeta (.group); ahí se animan. Así no hay tres cosas
+   moviéndose a la vez (decisión 14/12/2026). */
+.group:not(:hover) .mock-hover *,
+.group:not(:hover) .mock-hover *::before,
+.group:not(:hover) .mock-hover *::after { animation: none !important; }
+.group:not(:hover) .mock-hover .bk { opacity: 1; }
+.group:not(:hover) .mock-hover .dash-bar { height: var(--h); }
 
 /* Con "reducir movimiento" las ilustraciones quedan armadas y quietas. */
 @media (prefers-reduced-motion: reduce) {

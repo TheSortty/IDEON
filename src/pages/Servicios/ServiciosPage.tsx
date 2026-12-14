@@ -113,31 +113,42 @@ const ServiciosPage: React.FC = () => {
 
       <section id="servicios">
         <div className="container-site">
-          <Reveal className="mb-12 max-w-[1100px]">
-            <h2 className="font-extrabold text-content">{SERVICIOS.linesTitle}</h2>
+          <Reveal className="mb-12">
+            <h2 className="title-section text-content">{SERVICIOS.linesTitle}</h2>
           </Reveal>
-          <Reveal className={cn(balancedGrid(SERVICE_LINES.length, { max: 3, mid: 1 }), 'gap-5')}>
+          {/* Tarjetas grandes: título y desglose arriba (se entiende qué
+              incluye cada servicio antes de entrar) y la ilustración abajo,
+              quieta hasta pasar el mouse. */}
+          <Reveal className="grid grid-cols-1 gap-5 min-[1000px]:grid-cols-3">
             {SERVICE_LINES.map((line) => (
-              <SpotlightCard key={line.slug} className="group rounded-[22px]">
-                <AppLink to={line.path} className="flex h-full flex-col gap-5 p-6 text-content no-underline">
-                  <MiniMock kind={line.slug} />
-                  <span className="flex items-start gap-4">
-                    <span className="flex h-[52px] w-[52px] flex-shrink-0 items-center justify-center rounded-[14px] border border-accent/35 bg-accent/15 text-accent">
-                      <Icon name={line.icon} />
-                    </span>
-                    <span className="flex flex-col gap-2">
-                      <span className="text-[clamp(21px,1.6vw,28px)] font-bold leading-tight">{line.title}</span>
-                      <span className="text-base leading-relaxed text-content-muted">{line.description}</span>
-                      <span className="link-underline inline-flex items-center gap-1.5 self-start text-[clamp(15px,1.05vw,18px)] font-bold text-accent-text">
-                        {SERVICIOS.linesCta}
-                        <span aria-hidden="true" className="transition-transform duration-long ease-emphasis group-hover:translate-x-1">
-                          →
-                        </span>
-                      </span>
-                    </span>
+              <AppLink
+                key={line.slug}
+                to={line.path}
+                className="group flex h-full flex-col gap-6 rounded-[28px] border border-line bg-surface-raised p-[clamp(24px,2.4vw,36px)] text-content no-underline shadow-[var(--shadow-card)] transition-[transform,border-color] duration-long ease-emphasis hover:-translate-y-1 hover:border-accent/40"
+              >
+                <span className="flex items-center gap-4">
+                  <span className="flex h-[56px] w-[56px] flex-shrink-0 items-center justify-center rounded-[16px] border border-accent/35 bg-accent/15 text-accent">
+                    <Icon name={line.icon} size={26} />
                   </span>
-                </AppLink>
-              </SpotlightCard>
+                  <span className="text-[clamp(26px,2.2vw,36px)] font-black leading-[1.05] tracking-[-0.02em]">{line.title}</span>
+                </span>
+                <span className="text-[clamp(17px,1.2vw,19px)] leading-relaxed text-content-muted">{line.description}</span>
+                <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
+                  {line.includes.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-[clamp(16px,1.1vw,18px)] leading-snug text-content">
+                      <Icon name="check" size={20} className="mt-0.5 flex-shrink-0 text-accent-text" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <MiniMock kind={line.slug} className="mt-auto h-[170px]" />
+                <span className="link-underline inline-flex items-center gap-1.5 self-start text-[clamp(16px,1.15vw,19px)] font-bold text-accent-text">
+                  {SERVICIOS.linesCta}
+                  <span aria-hidden="true" className="transition-transform duration-long ease-emphasis group-hover:translate-x-1">
+                    →
+                  </span>
+                </span>
+              </AppLink>
             ))}
           </Reveal>
         </div>

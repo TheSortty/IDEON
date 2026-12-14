@@ -119,7 +119,7 @@ export const SERVICIOS = {
     { icon: 'key', title: 'Todo a tu nombre', description: 'Código, dominio y accesos' },
     { icon: 'unlock', title: 'Sin permanencia', description: 'Mantenimiento opcional' },
   ] satisfies IconCard[],
-  linesTitle: 'Conocé cada servicio en detalle',
+  linesTitle: 'Servicios',
   linesCta: 'Ver servicio',
   quoteTitle: 'Cotizamos el proyecto en base a tus necesidades',
   quoteCta: 'Empezar cotización',
@@ -146,6 +146,8 @@ export interface ServiceLine {
   description: string;
   /** Bajada corta para "Seguí explorando". */
   short: string;
+  /** Desglose que se ve en la tarjeta de /servicios/, antes de entrar. */
+  includes: string[];
 }
 
 export const SERVICE_LINES: readonly ServiceLine[] = [
@@ -156,6 +158,7 @@ export const SERVICE_LINES: readonly ServiceLine[] = [
     title: 'Sistemas a medida',
     description: 'CRM/ERP, sistemas de turnos, oficina virtual, campus virtual y otros.',
     short: 'CRM/ERP, turnos, campus y más',
+    includes: ['CRM y ERP', 'Sistemas de turnos', 'Oficina virtual y autogestión', 'Campus virtual', 'Y cualquier sistema que tu operativa necesite'],
   },
   {
     slug: 'web',
@@ -164,6 +167,7 @@ export const SERVICE_LINES: readonly ServiceLine[] = [
     title: 'Páginas web',
     description: 'Landings e institucionales, con medición y SEO.',
     short: 'Con medición y SEO',
+    includes: ['Landings para campañas', 'Webs institucionales', 'SEO para aparecer en Google', 'Medición con GA4 y Pixel de Meta'],
   },
   {
     slug: 'tienda',
@@ -172,6 +176,7 @@ export const SERVICE_LINES: readonly ServiceLine[] = [
     title: 'Tiendas online',
     description: 'Catálogo, carrito y pagos con tu marca.',
     short: 'Vendé las 24 horas',
+    includes: ['Catálogo y carrito', 'Pagos online', 'Tu marca y tu dominio', 'Sin comisiones de plataforma'],
   },
 ];
 

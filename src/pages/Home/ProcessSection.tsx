@@ -17,16 +17,13 @@ const ProcessSection: React.FC = () => {
   return (
     <section className="band">
       <div className="container-site">
-        <Reveal className="section-head">
-          <div>
-            <h2 className="title-section text-content">
-              {PROCESS.titleStart}
-              <br />
-              <span className="text-gradient">{PROCESS.titleHighlight}</span>
-            </h2>
-          </div>
+        {/* Título a todo el ancho (1 o 2 líneas), con el link debajo. */}
+        <Reveal className="mb-[clamp(40px,5vw,80px)] flex flex-col gap-5">
+          <h2 className="title-section text-content">
+            {PROCESS.titleStart} <span className="text-gradient">{PROCESS.titleHighlight}</span>
+          </h2>
           {faqHref && (
-            <div className="min-[900px]:justify-self-end">
+            <div>
               <AppLink
                 to={faqHref}
                 className="link-underline group inline-flex min-h-11 items-center gap-1.5 text-lg font-bold text-accent-text no-underline hover:text-content"

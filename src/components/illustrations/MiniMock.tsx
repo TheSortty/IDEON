@@ -6,10 +6,11 @@ const BARS = [40, 65, 50, 80, 60, 92];
 /**
  * Mini ilustración animada para las tarjetas de servicios (recurso B, en
  * lugar de un ícono): una pantallita con el producto armándose. Reutiliza las
- * mismas piezas que los mockups grandes de cada página.
+ * mismas piezas que los mockups grandes de cada página. Queda quieta (armada)
+ * y se anima solo al pasar el mouse por la tarjeta (.mock-hover, index.css).
  */
-const MiniMock: React.FC<{ kind: ServiceSlug }> = ({ kind }) => (
-  <div aria-hidden="true" className="mock-screen h-[132px] p-3">
+const MiniMock: React.FC<{ kind: ServiceSlug; className?: string }> = ({ kind, className = 'h-[132px]' }) => (
+  <div aria-hidden="true" className={`mock-screen mock-hover p-3 ${className}`}>
     <div className="mock-grid" />
     {kind === 'web' && (
       <div className="relative flex h-full flex-col gap-2">

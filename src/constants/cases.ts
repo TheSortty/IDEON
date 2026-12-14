@@ -277,7 +277,7 @@ export const CASOS = {
       theme: 't-am',
     },
     { id: 'borea', short: 'Borea', name: 'Borea', categories: ['web'], description: 'Página web para tienda de carteras. En desarrollo.', shots: [], monogram: 'B', theme: 't-borea' },
-    { id: 'bb', short: 'BB Tatoo', name: 'BB Tatoo', categories: ['web'], description: 'Página web para casa de tatuajes. En desarrollo.', shots: [], monogram: 'BB', theme: 't-bb' },
+    { id: 'bb', short: 'BB Tattoo', name: 'BB Tattoo', categories: ['web'], description: 'Página web para un estudio de tatuajes. En desarrollo.', shots: [], monogram: 'BB', theme: 't-bb' },
   ] satisfies Project[],
   nextTitle: 'Tu proyecto puede ser el próximo',
   nextText: 'Contanos qué tenés en mente y te mostramos cómo lo resolveríamos.',
