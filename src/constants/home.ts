@@ -129,7 +129,7 @@ export const CASES = {
     },
     { name: 'Under Club', tagline: 'Club de eventos · Sistema a medida', theme: 't-under', monogram: 'U', path: '/casos/under-club/', url: 'https://underclub.com.ar' },
     { name: 'Corralcoop', tagline: 'Cooperativa de agua · Portal de autogestión', theme: 't-corral', monogram: 'C', path: '/casos/corralcoop/', url: 'https://corralcoop.com' },
-    { name: 'AM Suministros', tagline: 'Ferretería industrial · En desarrollo', theme: 't-am', monogram: 'AM', upcoming: true },
+    { name: 'AM Suministros', tagline: 'Ferretería industrial · Página web', theme: 't-am', monogram: 'AM', path: '/casos/am-suministros/', url: 'https://amsuministros.com' },
     { name: 'Borea', tagline: 'Tienda de carteras · En desarrollo', theme: 't-borea', monogram: 'B', upcoming: true },
   ] satisfies readonly FeaturedCase[],
 } as const;

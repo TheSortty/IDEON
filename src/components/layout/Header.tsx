@@ -86,18 +86,30 @@ const ServicesMenu: React.FC<{ active: boolean }> = ({ active }) => {
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
     >
-      <button
-        type="button"
-        className={cn(linkBase, active && linkActive)}
-        aria-expanded={open}
-        aria-controls={menuId}
-        onClick={() => setOpen((v) => !v)}
-      >
-        Servicios
-        <ChevronDownIcon
-          className={cn('h-4 w-4 transition-transform duration-long ease-emphasis', open && 'rotate-180')}
-        />
-      </button>
+      {/* "Servicios" lleva a /servicios/ como cualquier otro link; el
+          submenú se abre al pasar el mouse. La flecha es un botón aparte
+          para abrirlo con teclado o con un toque, sin navegar. */}
+      <div className={cn('inline-flex items-center rounded-full', active && linkActive)}>
+        <AppLink
+          to={resolveNav(NAV_ITEMS[1]) ?? '/'}
+          aria-current={active ? 'page' : undefined}
+          className={cn(linkBase, 'pr-1.5', active && 'text-content hover:bg-transparent')}
+        >
+          Servicios
+        </AppLink>
+        <button
+          type="button"
+          className="-ml-1 mr-1 inline-flex h-8 w-8 items-center justify-center rounded-full text-content-muted transition-colors duration-medium hover:bg-content/[0.08] hover:text-content"
+          aria-expanded={open}
+          aria-controls={menuId}
+          aria-label={open ? 'Cerrar el menú de servicios' : 'Abrir el menú de servicios'}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <ChevronDownIcon
+            className={cn('h-4 w-4 transition-transform duration-long ease-emphasis', open && 'rotate-180')}
+          />
+        </button>
+      </div>
 
       <AnimatePresence>
         {open && (

@@ -10,7 +10,7 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 // El tema inicial NO se decide acá: lo aplica un script inline en el <head> de
-// index.html (localStorage → preferencia del sistema → claro), antes de que se
+// index.html (localStorage → claro), antes de que se
 // pinte nada. Con las páginas pre-renderizadas eso es lo que evita el destello
 // del tema equivocado. Este provider solo lee la clase que ya quedó puesta.
 function readAppliedTheme(): Theme {

@@ -6,8 +6,9 @@
 
   <!-- Tema claro/oscuro ANTES del primer pintado. Las páginas llegan
        pre-renderizadas, así que si esto esperara a React se vería un destello
-       del tema equivocado. Misma regla que antes: lo guardado en
-       localStorage, si no la preferencia del sistema, si no claro.
+       del tema equivocado. Regla: lo que eligió la persona con el foco
+       (localStorage) y, si no eligió nada, claro. La preferencia del sistema
+       no se usa a propósito (decisión 14/12/2026: claro por defecto siempre).
        ThemeContext.tsx lee la clase que deja este script. -->
   <script>
     (function () {
@@ -15,7 +16,6 @@
       try {
         var stored = localStorage.getItem('theme');
         if (stored === 'light' || stored === 'dark') theme = stored;
-        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
       } catch (e) {}
       document.documentElement.classList.add(theme);
     })();

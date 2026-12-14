@@ -15,7 +15,7 @@ export interface CaseShot extends CaseImage {
 }
 
 export interface CaseStudy {
-  slug: 'home' | 'under-club' | 'corralcoop';
+  slug: 'home' | 'under-club' | 'corralcoop' | 'am-suministros';
   meta: PageMeta;
   /** [texto, parte destacada] del H1. */
   title: readonly [string, string];
@@ -131,6 +131,40 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     ],
     whatsappName: 'Corralcoop',
   },
+  {
+    slug: 'am-suministros',
+    meta: {
+      path: '/casos/am-suministros/',
+      name: 'AM Suministros',
+      title: 'Caso AM Suministros: web para una ferretería industrial de Mendoza – IDEON',
+      description:
+        'Diseñamos la web de AM Suministros, ferretería industrial y bulonería de Mendoza: sus nueve catálogos online, una página por marca y cotización por WhatsApp.',
+    },
+    title: ['AM Suministros: una ferretería industrial ', 'con sus catálogos online'],
+    lead: 'Diseñamos la web de una ferretería industrial y bulonería de Mendoza con más de 20 años en el rubro: los catálogos de sus ocho marcas y de su bulonería a un clic, una página para cada marca y la cotización directa por WhatsApp.',
+    url: 'https://amsuministros.com',
+    hero: img('am-suministros', 'inicio', 'Portada de la web de AM Suministros'),
+    problemTitle: 'Veinte años de oficio y los catálogos desparramados',
+    problem:
+      'Los catálogos de cada marca estaban repartidos en PDFs y carpetas de Drive, y cada consulta de precio o de stock arrancaba de cero por teléfono o WhatsApp.',
+    solutionTitle: 'Una web que muestra todo lo que venden y lleva directo a cotizar',
+    solution: [
+      'Nueve catálogos online: ocho marcas y la bulonería propia',
+      'Una página por marca, pensada para aparecer en Google',
+      'Sección para empresas con cotización por escrito',
+      'Cotización por WhatsApp desde cualquier parte del sitio',
+      'Reseñas de Google, horario y ubicación a la vista',
+    ],
+    galleryTitle: 'La web, por dentro',
+    gallery: [
+      { ...img('am-suministros', 'inicio', 'Portada de la web de AM Suministros'), title: 'Inicio.', caption: 'Ferretería industrial y bulonería en Mendoza.' },
+      { ...img('am-suministros', 'marcas', 'Sección de marcas y catálogos de AM Suministros'), title: 'Marcas y catálogos.', caption: 'Cada marca con sus colores y su catálogo.' },
+      { ...img('am-suministros', 'marca', 'Página de la marca CAT en la web de AM Suministros'), title: 'Página de marca.', caption: 'Una página por marca para buscarla en Google.' },
+      { ...img('am-suministros', 'empresas', 'Sección para empresas de AM Suministros'), title: 'Para empresas.', caption: 'Cotización por escrito y reposición para mantenimiento.' },
+      { ...img('am-suministros', 'resenas', 'Reseñas de Google en la web de AM Suministros'), title: 'Reseñas.', caption: 'La opinión de los clientes, tal cual está en Google.' },
+    ],
+    whatsappName: 'AM Suministros',
+  },
 ];
 
 export const CASE_COPY = {
@@ -227,7 +261,21 @@ export const CASOS = {
       monogram: 'C',
       theme: 't-corral',
     },
-    { id: 'am', short: 'AM Suministros', name: 'AM Suministros', categories: ['web'], description: 'Página web para ferretería industrial. En desarrollo.', shots: [], monogram: 'AM', theme: 't-am' },
+    {
+      id: 'am',
+      short: 'AM Suministros',
+      name: 'AM Suministros',
+      categories: ['web'],
+      description:
+        'Ferretería industrial y bulonería de Mendoza. Hicimos su web con los catálogos de sus ocho marcas y de su bulonería, una página para cada marca y cotización directa por WhatsApp.',
+      casePath: '/casos/am-suministros/',
+      shots: [
+        img('am-suministros', 'inicio', 'AM Suministros: página de inicio'),
+        img('am-suministros', 'marcas', 'AM Suministros: marcas y catálogos'),
+      ],
+      monogram: 'AM',
+      theme: 't-am',
+    },
     { id: 'borea', short: 'Borea', name: 'Borea', categories: ['web'], description: 'Página web para tienda de carteras. En desarrollo.', shots: [], monogram: 'B', theme: 't-borea' },
     { id: 'bb', short: 'BB Tatoo', name: 'BB Tatoo', categories: ['web'], description: 'Página web para casa de tatuajes. En desarrollo.', shots: [], monogram: 'BB', theme: 't-bb' },
   ] satisfies Project[],

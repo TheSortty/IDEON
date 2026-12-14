@@ -12,7 +12,7 @@ import { CASE_COPY, CASE_STUDIES, CASOS_META, type CaseStudy } from '../../const
 import { balancedGrid } from '../../lib/grid';
 import { cn } from '../../lib/cn';
 
-/** Página de un caso. Las tres (Home, Under Club, Corralcoop) usan esta plantilla. */
+/** Página de un caso. Todas (Home, Under Club, Corralcoop, AM Suministros) usan esta plantilla. */
 const CaseStudyPage: React.FC<{ study: CaseStudy }> = ({ study }) => {
   useServicePageSeo(study.meta, { parents: [CASOS_META] });
 
