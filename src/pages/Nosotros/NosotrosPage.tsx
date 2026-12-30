@@ -49,7 +49,7 @@ const NosotrosPage: React.FC = () => {
           </Reveal>
           <Reveal className={cn(balancedGrid(NOSOTROS.team.length, { max: 3 }), 'gap-6')}>
             {NOSOTROS.team.map((member) => (
-              <SpotlightCard key={member.name} as="article" className="group rounded-3xl">
+              <SpotlightCard key={member.name} as="article" className="group rounded-[18px]">
                 <div className={cn('team-head relative flex h-[280px] flex-col overflow-hidden px-[26px] py-6', TONE[member.tone])}>
                   <span className="relative z-[2] self-start rounded-full border border-brand-text-primary/30 bg-brand-text-primary/15 px-3 py-1.5 text-xs font-extrabold tracking-[0.16em] text-brand-text-primary">
                     {member.roleShort}
@@ -98,7 +98,7 @@ const NosotrosPage: React.FC = () => {
       <section id="historia">
         <div className="container-site">
           <Reveal>
-            <SpotlightCard className="plan-featured overflow-visible rounded-[28px] border-2 border-transparent bg-surface-raised/70 p-[clamp(28px,4vw,56px)]">
+            <SpotlightCard className="plan-featured overflow-visible rounded-[18px] border-2 border-transparent bg-surface-raised/70 p-[clamp(28px,4vw,56px)]">
               <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-10">
                 <h2 className="text-h2 font-extrabold text-content">{NOSOTROS.historyTitle}</h2>
                 <div className="flex flex-col gap-4">
@@ -130,7 +130,7 @@ const NosotrosPage: React.FC = () => {
             <h2 className="text-h2 font-extrabold text-content">{NOSOTROS.partnersTitle}</h2>
           </Reveal>
           <Reveal>
-            <SpotlightCard className="rounded-3xl p-[clamp(28px,4vw,44px)]">
+            <SpotlightCard className="rounded-[18px] p-[clamp(28px,4vw,44px)]">
               <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-center gap-8">
                 <div className="flex flex-col gap-3.5">
                   <div className="flex items-center gap-4">

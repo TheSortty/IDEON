@@ -61,7 +61,7 @@ const ProjectsCarousel: React.FC = () => {
 
       <div
         className={cn(
-          'relative grid overflow-hidden rounded-[32px] border border-brand-text-primary/10 shadow-[0_40px_90px_-30px_rgb(0_0_0/0.6)]',
+          'relative grid overflow-hidden rounded-[18px] border border-brand-text-primary/10 shadow-[0_40px_90px_-30px_rgb(0_0_0/0.6)]',
           paused && 'is-paused',
         )}
         // Patrón de carrusel de WAI-ARIA: aria-label no vale en un div sin rol.
@@ -130,7 +130,7 @@ const ProjectsCarousel: React.FC = () => {
                   </div>
                 ) : (
                   <>
-                    <div className="case-blur case-surface flex min-h-[400px] flex-col items-center justify-center gap-3.5 rounded-3xl border border-dashed shadow-[0_24px_50px_-28px_rgb(0_0_0/0.5)]">
+                    <div className="case-blur case-surface flex min-h-[400px] flex-col items-center justify-center gap-3.5 rounded-[18px] border border-dashed shadow-[0_24px_50px_-28px_rgb(0_0_0/0.5)]">
                       <span className="case-accent text-[clamp(72px,9vw,120px)] font-black leading-none tracking-[-0.05em]">
                         {project.monogram}
                       </span>

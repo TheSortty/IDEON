@@ -21,7 +21,7 @@ const PlanCard: React.FC<{ plan: Plan }> = ({ plan }) => {
   return (
     <SpotlightCard
       className={cn(
-        'flex flex-col overflow-visible rounded-3xl p-[clamp(28px,2.6vw,48px)]',
+        'flex flex-col overflow-visible rounded-[18px] p-[clamp(28px,2.6vw,48px)]',
         featured && 'plan-featured border-2 border-transparent bg-surface-raised/70',
       )}
     >
@@ -124,7 +124,7 @@ const ServiciosPage: React.FC = () => {
               <AppLink
                 key={line.slug}
                 to={line.path}
-                className="group flex h-full flex-col gap-6 rounded-[28px] border border-line bg-surface-raised p-[clamp(24px,2.4vw,36px)] text-content no-underline shadow-[var(--shadow-card)] transition-[transform,border-color] duration-long ease-emphasis hover:-translate-y-1 hover:border-accent/40"
+                className="group flex h-full flex-col gap-6 rounded-[18px] border border-line bg-surface-raised p-[clamp(24px,2.4vw,36px)] text-content no-underline shadow-[var(--shadow-card)] transition-[transform,border-color] duration-long ease-emphasis hover:-translate-y-1 hover:border-accent/40"
               >
                 <span className="flex items-center gap-4">
                   <span className="flex h-[56px] w-[56px] flex-shrink-0 items-center justify-center rounded-[16px] border border-accent/35 bg-accent/15 text-accent">

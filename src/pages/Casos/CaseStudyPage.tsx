@@ -59,11 +59,11 @@ const CaseStudyPage: React.FC<{ study: CaseStudy }> = ({ study }) => {
 
         <section className="!py-12">
           <Reveal className="container-site grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] gap-6">
-            <SpotlightCard className="rounded-3xl p-9">
+            <SpotlightCard className="rounded-[18px] p-9">
               <h2 className="text-[28px] font-extrabold leading-tight text-content">{study.problemTitle}</h2>
               <p className="mt-3.5 text-base leading-relaxed text-content-muted">{study.problem}</p>
             </SpotlightCard>
-            <SpotlightCard className="plan-featured overflow-visible rounded-3xl border-2 border-transparent bg-surface-raised/70 p-9">
+            <SpotlightCard className="plan-featured overflow-visible rounded-[18px] border-2 border-transparent bg-surface-raised/70 p-9">
               <h2 className="text-[28px] font-extrabold leading-tight text-content">{study.solutionTitle}</h2>
               <ul className="check-list m-0 mt-3.5 flex list-none flex-col gap-3 p-0 text-base text-content">
                 {study.solution.map((item) => (
@@ -101,13 +101,13 @@ const CaseStudyPage: React.FC<{ study: CaseStudy }> = ({ study }) => {
 
       <section className="!pb-[120px] !pt-6">
         <Reveal className="container-site grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] gap-5">
-          <SpotlightCard className="plan-featured overflow-visible rounded-[28px] border-2 border-transparent bg-surface-raised/70 p-[clamp(32px,4vw,48px)]">
+          <SpotlightCard className="plan-featured overflow-visible rounded-[18px] border-2 border-transparent bg-surface-raised/70 p-[clamp(32px,4vw,48px)]">
             <div className="flex flex-col justify-center gap-[18px]">
               <h2 className="text-h2 font-extrabold text-content">{CASE_COPY.similarTitle}</h2>
               <QuoteButton size="lg" className="self-start">{CASE_COPY.similarCta}</QuoteButton>
             </div>
           </SpotlightCard>
-          <SpotlightCard className="rounded-[28px]">
+          <SpotlightCard className="rounded-[18px]">
             <Link to={next.meta.path} className="group flex h-full flex-col justify-center gap-2.5 p-[clamp(32px,4vw,48px)] text-content no-underline">
               <span className="text-sm text-content-muted">{CASE_COPY.nextLabel}</span>
               <span className="text-h2 font-extrabold">

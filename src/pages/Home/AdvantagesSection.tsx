@@ -70,12 +70,12 @@ const AdvantagesSection: React.FC = () => {
           {ADVANTAGES.items.map((item, i) => (
             <li key={item.title} className="flex">
               <Reveal index={i} className="flex w-full">
-                <SpotlightCard className="w-full rounded-[24px] p-[clamp(24px,2.4vw,36px)]">
+                <SpotlightCard className="w-full rounded-[18px] p-[clamp(24px,2.4vw,36px)]">
                   <div className="flex h-full flex-col gap-4 min-[1100px]:min-h-[248px]">
                     <span className="flex h-12 w-12 items-center justify-center rounded-[14px] border border-accent/35 bg-accent/15 text-accent">
                       {ICONS[item.icon]}
                     </span>
-                    <h3 className="mt-auto pt-6 text-[clamp(21px,1.6vw,26px)] font-extrabold leading-tight text-content">
+                    <h3 className="pt-6 text-[clamp(21px,1.6vw,26px)] font-extrabold leading-tight text-content">
                       {item.title}
                     </h3>
                     <p className="text-base leading-relaxed text-content-muted">{item.description}</p>

@@ -56,7 +56,7 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
       ref,
       onPointerMove: handlePointerMove,
       'data-lit': inCenter ? 'true' : 'false',
-      className: cn('spotlight glass overflow-hidden rounded-[20px]', className),
+      className: cn('spotlight glass overflow-hidden rounded-[18px]', className),
     },
     texture && <span aria-hidden="true" className={cn('pointer-events-none absolute inset-0', TEXTURE_CLASS[texture])} />,
     number && (

@@ -88,7 +88,7 @@ const ContactoPage: React.FC = () => {
               href={whatsappUrl(CONTACTO.whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="animate-rise !justify-start gap-[18px] whitespace-normal rounded-3xl px-7 py-[22px] text-left [animation-delay:350ms]"
+              className="animate-rise !justify-start gap-[18px] whitespace-normal rounded-[18px] px-7 py-[22px] text-left [animation-delay:350ms]"
             >
               <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-accent-ink/20">
                 <WhatsAppIcon className="h-8 w-8" />
@@ -123,7 +123,7 @@ const ContactoPage: React.FC = () => {
               ))}
             </ul>
 
-            <SpotlightCard className="plan-featured animate-rise overflow-visible rounded-[20px] border-2 border-transparent bg-surface-raised/70 p-7 [animation-delay:550ms]">
+            <SpotlightCard className="plan-featured animate-rise overflow-visible rounded-[18px] border-2 border-transparent bg-surface-raised/70 p-7 [animation-delay:550ms]">
               <h2 className="text-xl font-extrabold text-content">{CONTACTO.nextTitle}</h2>
               <ol className="m-0 mt-3.5 flex list-none flex-col gap-3 p-0 text-[clamp(15px,1.05vw,18px)] leading-normal text-content-muted">
                 {CONTACTO.nextSteps.map((step, i) => (
@@ -139,7 +139,7 @@ const ContactoPage: React.FC = () => {
           <form
             onSubmit={handleSubmit}
             aria-labelledby="form-titulo"
-            className="glass flex h-full animate-rise flex-col gap-5 rounded-[28px] p-[clamp(28px,4vw,44px)] shadow-[0_30px_80px_-20px_rgb(0_0_0/0.5)] [animation-delay:350ms]"
+            className="glass flex h-full animate-rise flex-col gap-5 rounded-[18px] p-[clamp(28px,4vw,44px)] shadow-[0_30px_80px_-20px_rgb(0_0_0/0.5)] [animation-delay:350ms]"
           >
             <div>
               <h2 id="form-titulo" className="mb-1.5 text-[clamp(26px,2vw,34px)] font-extrabold text-content">{CONTACTO.formTitle}</h2>

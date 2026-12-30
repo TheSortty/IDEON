@@ -8,7 +8,7 @@ const NumberedSteps: React.FC<{ steps: readonly Step[] }> = ({ steps }) => (
   <Reveal>
     <ol className="m-0 flex list-none flex-col gap-3 p-0">
       {steps.map((step, i) => (
-        <SpotlightCard as="li" key={step.title} className="rounded-[22px] p-[clamp(22px,2vw,36px)]">
+        <SpotlightCard as="li" key={step.title} className="rounded-[18px] p-[clamp(22px,2vw,36px)]">
           <div className="flex items-center gap-[clamp(18px,2vw,32px)]">
             <span className="text-gradient w-[1.3em] flex-shrink-0 text-[clamp(36px,3.4vw,60px)] font-black leading-none tracking-[-0.04em]">
               {String(i + 1).padStart(2, '0')}

@@ -39,7 +39,7 @@ const ProcessSection: React.FC = () => {
             <li key={step.title} className="stack-card" style={{ '--i': i } as React.CSSProperties}>
               <Reveal
                 index={i}
-                className="grid items-center gap-x-[clamp(24px,4vw,72px)] gap-y-4 rounded-[28px] border border-line bg-surface-raised p-[clamp(24px,3.4vw,56px)] shadow-[var(--shadow-card)] md:min-h-[240px] md:grid-cols-[auto_minmax(0,1fr)_minmax(0,1.1fr)]"
+                className="grid items-center gap-x-[clamp(24px,4vw,72px)] gap-y-4 rounded-[18px] border border-line bg-surface-raised p-[clamp(24px,3.4vw,56px)] shadow-[var(--shadow-card)] md:min-h-[240px] md:grid-cols-[clamp(80px,8vw,150px)_minmax(0,1fr)_minmax(0,1.1fr)]"
               >
                 <span className="text-gradient block text-[clamp(56px,6vw,112px)] font-black leading-[0.85] tracking-[-0.04em]">
                   {String(i + 1).padStart(2, '0')}

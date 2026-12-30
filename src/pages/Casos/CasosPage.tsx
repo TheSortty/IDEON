@@ -29,7 +29,7 @@ const CasosPage: React.FC = () => {
       <section className="!pt-4">
         <div className="container-site flex animate-rise flex-col gap-12 [animation-delay:300ms]">
           <ProjectsCarousel />
-          <Reveal className="flex flex-wrap items-center justify-between gap-6 rounded-[28px] border-2 border-dashed border-accent/45 bg-accent/5 p-[clamp(32px,5vw,48px)]">
+          <Reveal className="flex flex-wrap items-center justify-between gap-6 rounded-[18px] border-2 border-dashed border-accent/45 bg-accent/5 p-[clamp(32px,5vw,48px)]">
             <div className="max-w-[620px]">
               <h2 className="mb-2.5 text-h2 font-extrabold text-content">{CASOS.nextTitle}</h2>
               <p className="text-[clamp(17px,1.2vw,20px)] leading-relaxed text-content-muted">{CASOS.nextText}</p>

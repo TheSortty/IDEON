@@ -10,7 +10,7 @@ import { usePointerGlow } from '../../hooks/usePointerGlow';
 import { cn } from '../../lib/cn';
 
 const cardBase =
-  'case-card glow-card tilt case-themed flex h-full flex-col justify-end rounded-[28px] border border-[var(--c-line)] p-[clamp(22px,2.4vw,36px)] text-left no-underline';
+  'case-card glow-card tilt case-themed flex h-full flex-col justify-end rounded-[18px] border border-[var(--c-line)] p-[clamp(22px,2.4vw,36px)] text-left no-underline';
 
 /** Contenido de una tarjeta: fondo (portada o color del cliente), nombre calado y textos. */
 const CardBody: React.FC<{ item: FeaturedCase; linked: boolean }> = ({ item, linked }) => (

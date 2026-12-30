@@ -121,7 +121,7 @@ const ServicesMenu: React.FC<{ active: boolean }> = ({ active }) => {
             // como motion value (x) para que no lo pise una clase de Tailwind.
             style={{ x: '-50%', transformOrigin: 'top center' }}
           >
-            <div className="grid gap-0.5 rounded-[22px] border border-line-strong bg-[var(--popover)] p-2.5 shadow-[0_30px_70px_-20px_rgb(0_0_0/0.6)]">
+            <div className="grid gap-0.5 rounded-[18px] border border-line-strong bg-[var(--popover)] p-2.5 shadow-[0_30px_70px_-20px_rgb(0_0_0/0.6)]">
               {SERVICE_NAV.map((service) => {
                 const Icon = SERVICE_ICONS[service.icon];
                 const to = resolveNav(service);
@@ -174,7 +174,7 @@ const MobileMenu: React.FC<{ open: boolean; id: string; onNavigate: () => void }
         <motion.nav
           id={id}
           aria-label="Menú"
-          className="absolute inset-x-3 top-full z-[60] mt-2 flex max-h-[calc(100dvh-var(--nav-h)-1.5rem)] flex-col gap-0.5 overflow-y-auto rounded-[22px] border border-line-strong bg-[var(--popover)] p-3 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)] xl:hidden"
+          className="absolute inset-x-3 top-full z-[60] mt-2 flex max-h-[calc(100dvh-var(--nav-h)-1.5rem)] flex-col gap-0.5 overflow-y-auto rounded-[18px] border border-line-strong bg-[var(--popover)] p-3 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)] xl:hidden"
           {...popMotion}
         >
           {NAV_ITEMS.map((item) => {

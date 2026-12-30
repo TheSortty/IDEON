@@ -221,7 +221,7 @@ const CotizarPage: React.FC = () => {
         <div className="mx-auto max-w-[960px] animate-rise px-6 [animation-delay:350ms]">
           <div
             ref={cardRef}
-            className="glass scroll-mt-[calc(var(--nav-h)+1rem)] overflow-hidden rounded-[32px] p-[clamp(24px,4vw,48px)] shadow-[0_40px_90px_-30px_rgb(0_0_0/0.6)]"
+            className="glass scroll-mt-[calc(var(--nav-h)+1rem)] overflow-hidden rounded-[18px] p-[clamp(24px,4vw,48px)] shadow-[0_40px_90px_-30px_rgb(0_0_0/0.6)]"
           >
             <div className="mb-9 flex flex-col gap-3">
               <div className="flex justify-between text-sm text-content-muted">
@@ -352,7 +352,7 @@ const CotizarPage: React.FC = () => {
                     // Único punto de "cotizador completo": acá va el evento
                     // `cotizador_complete` cuando se instale la medición.
                     <div className="flex flex-col gap-6">
-                      <div className="plan-featured flex flex-col gap-3.5 rounded-3xl border-2 border-transparent bg-surface-raised/70 p-[clamp(24px,4vw,40px)]">
+                      <div className="plan-featured flex flex-col gap-3.5 rounded-[18px] border-2 border-transparent bg-surface-raised/70 p-[clamp(24px,4vw,40px)]">
                         <p className="text-sm font-bold text-accent-text">{COTIZADOR.recommendLabel}</p>
                         <p className="text-gradient-pan animate-gradient-pan text-h1 font-black leading-none">{result.plan}</p>
                         <p className="text-[clamp(17px,1.2vw,20px)] leading-relaxed text-content-muted">{result.description}</p>
