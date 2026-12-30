@@ -111,8 +111,7 @@ const CaseStudyPage: React.FC<{ study: CaseStudy }> = ({ study }) => {
             <Link to={next.meta.path} className="group flex h-full flex-col justify-center gap-2.5 p-[clamp(32px,4vw,48px)] text-content no-underline">
               <span className="text-sm text-content-muted">{CASE_COPY.nextLabel}</span>
               <span className="text-h2 font-extrabold">
-                {next.meta.name}{' '}
-                <span aria-hidden="true" className="inline-block text-accent transition-transform duration-long ease-emphasis group-hover:translate-x-1.5">→</span>
+                {next.meta.name}
               </span>
             </Link>
           </SpotlightCard>

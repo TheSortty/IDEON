@@ -95,7 +95,7 @@ const ContactoPage: React.FC = () => {
               </span>
               <span>
                 <span className="block text-xl font-extrabold">
-                  {CONTACTO.whatsappTitle} <span aria-hidden="true">→</span>
+                  {CONTACTO.whatsappTitle}
                 </span>
                 <span className="block text-[clamp(15px,1.05vw,18px)] font-medium opacity-90">{CONTACTO.phoneDisplay}</span>
               </span>

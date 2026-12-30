@@ -150,7 +150,7 @@ const ServicesMenu: React.FC<{ active: boolean }> = ({ active }) => {
                   onClick={() => setOpen(false)}
                   className="link-underline inline-flex items-center gap-1.5 text-sm font-bold text-accent-text no-underline hover:text-content"
                 >
-                  {SERVICES_MENU_COPY.helperLink} <span aria-hidden="true">→</span>
+                  {SERVICES_MENU_COPY.helperLink}
                 </AppLink>
               </div>
             </div>

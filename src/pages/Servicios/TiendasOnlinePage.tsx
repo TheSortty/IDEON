@@ -61,7 +61,6 @@ const TiendasOnlinePage: React.FC = () => {
             <h2 className="font-extrabold text-content">{TIENDA.includesTitle}</h2>
             <AppLink to={SERVICIOS_META.path} className="link-underline group inline-flex items-center gap-1.5 self-start font-bold text-accent-text no-underline hover:text-content">
               {EXPLORE.compareLink}
-              <span aria-hidden="true" className="transition-transform duration-long ease-emphasis group-hover:translate-x-1">→</span>
             </AppLink>
           </Reveal>
           <Reveal>

@@ -32,8 +32,8 @@ type ButtonProps = ButtonAsButton | ButtonAsAnchor | ButtonAsLink;
 
 const base =
   'group relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden whitespace-nowrap rounded-full font-bold no-underline ' +
-  'transition-[transform,box-shadow,border-color,background-color,color] duration-medium ease-emphasis ' +
-  'hover:-translate-y-[3px] active:scale-[0.97] active:duration-fast ' +
+  'transition-[transform,box-shadow,border-color,background-color,color] duration-fast ease-out ' +
+  'hover:-translate-y-px active:translate-y-0 ' +
   'focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base ' +
   'disabled:pointer-events-none disabled:opacity-50';
 
@@ -44,18 +44,16 @@ const sizes: Record<Size, string> = {
 };
 
 const variants: Record<Variant, string> = {
-  // Degradado de la propia paleta en paneo continuo + brillo que cruza al hover.
-  primary:
-    'btn-shine bg-accent-gradient animate-gradient-pan text-accent-ink ' +
-    'shadow-[inset_0_1px_0_rgb(255_255_255/0.18)]',
+  // Botón fucsia sólido y redondeado del manual de marca: sin degradado ni
+  // brillo animado. Movimiento corto (guía "web profesional" de Celeste).
+  primary: 'bg-accent-solid text-accent-ink hover:bg-accent-solid-hover',
   outline:
-    'btn-fill border-[1.5px] border-content/30 bg-content/[0.04] text-content ' +
-    'hover:border-accent hover:text-accent-ink',
+    'border-[1.5px] border-content/30 bg-transparent text-content ' +
+    'hover:border-accent-text hover:text-accent-text',
   ghost:
     'glass text-content hover:border-accent/60 hover:bg-accent/10',
   // Para usar sobre superficies de color (la tarjeta promo, el CTA final).
-  light:
-    'btn-shine bg-accent-ink text-brand-surface',
+  light: 'bg-accent-ink text-brand-surface hover:bg-accent-ink/90',
   secondary: '',
   gradient: '',
 };

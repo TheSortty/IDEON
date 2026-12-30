@@ -29,9 +29,6 @@ const ProcessSection: React.FC = () => {
                 className="link-underline group inline-flex min-h-11 items-center gap-1.5 text-lg font-bold text-accent-text no-underline hover:text-content"
               >
                 {PROCESS.faqLink}
-                <span aria-hidden="true" className="inline-block transition-transform duration-long ease-emphasis group-hover:translate-x-1">
-                  →
-                </span>
               </AppLink>
             </div>
           )}

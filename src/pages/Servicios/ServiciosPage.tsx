@@ -144,9 +144,6 @@ const ServiciosPage: React.FC = () => {
                 <MiniMock kind={line.slug} className="mt-auto h-[170px]" />
                 <span className="link-underline inline-flex items-center gap-1.5 self-start text-[clamp(16px,1.15vw,19px)] font-bold text-accent-text">
                   {SERVICIOS.linesCta}
-                  <span aria-hidden="true" className="transition-transform duration-long ease-emphasis group-hover:translate-x-1">
-                    →
-                  </span>
                 </span>
               </AppLink>
             ))}
