@@ -11,10 +11,10 @@ module.exports = {
                 // ---- Capa 1: la paleta de marca. Se mantiene tal cual para no
                 // romper nada, pero los componentes nuevos deben usar los roles
                 // de abajo, no estos nombres.
-                'brand-background': '#0C022D',
-                'brand-surface': '#21115C',
+                'brand-background': '#1B0B33',
+                'brand-surface': '#2A1650',
                 'brand-primary': '#D400FF',
-                'brand-primary-hover': '#a100c2',
+                'brand-primary-hover': '#A21CAF',
                 'brand-text-primary': '#F8F8F8',
                 'brand-text-secondary': '#A9A1D1',
 

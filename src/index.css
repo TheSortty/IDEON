@@ -45,24 +45,30 @@
      componerlos con su modificador de opacidad (bg-accent/20).
      ============================================================ */
   :root {
-    --magenta-500: 212 0 255;   /* #D400FF */
-    --magenta-600: 161 0 194;   /* #a100c2 */
-    --magenta-700: 122 0 147;   /* #7a0093 */
-    --void-900: 12 2 45;        /* #0C022D */
-    --void-700: 33 17 92;       /* #21115C */
+    /* Paleta del manual de marca (Celeste, 28/11/2026). Los nombres viejos
+       se conservan para no tocar cada componente: cambian los valores. */
+    --magenta-500: 212 0 255;   /* #D400FF fucsia neón (acento en oscuro) */
+    --magenta-600: 162 28 175;  /* #A21CAF fucsia (acento en claro) */
+    --magenta-700: 134 25 143;  /* #86198F fucsia profundo (hover) */
+    --void-900: 27 11 51;       /* #1B0B33 noche */
+    --void-700: 42 22 80;       /* #2A1650 noche 2 */
     /* Azul: es el `accent-secondary` del IDEON Design System (no un color
        suelto). Se usa solo como el otro extremo del degradado de marca
        magenta → azul y en acentos secundarios, nunca como color de texto. */
-    --blue-500: 59 130 246;     /* #3B82F6 brand-accent-blue */
-    --blue-600: 37 99 235;      /* #2563EB brand-accent-blue-deep */
+    /* El azul del sistema de septiembre sale: el segundo color del degradado
+       del manual es el violeta. En oscuro se usa uno más claro para que se lea. */
+    --blue-500: 143 92 240;     /* #8F5CF0 violeta claro (oscuro) */
+    --blue-600: 107 43 217;     /* #6B2BD9 violeta del degradado */
     --ivory: 248 248 248;       /* #F8F8F8 */
     --lilac: 169 161 209;       /* #A9A1D1 */
     /* Tema claro: la misma paleta llevada a claro. El fondo es un blanco
        apenas lavanda (no gris), el texto es el violeta de marca (#0C022D) y el
        secundario es el lavanda oscurecido hasta pasar AA sobre ese fondo. */
-    --mist: 247 245 252;        /* #F7F5FC fondo claro */
-    --mist-deep: 236 231 250;   /* #ECE7FA extremo del gradiente del body */
-    --lilac-ink: 75 68 112;     /* #4B4470 texto secundario claro (8,9:1) */
+    --mist: 251 248 244;        /* #FBF8F4 crema, fondo claro */
+    --mist-deep: 244 238 247;   /* #F4EEF7 lila, fondo alternado */
+    --lilac-ink: 91 79 114;     /* #5B4F72 texto secundario claro */
+    --tinta: 25 14 44;          /* #190E2C tinta, texto claro */
+    --borde: 221 210 227;       /* #DDD2E3 borde de tarjetas en claro */
     --white: 255 255 255;
     --success: 34 197 94;       /* #22C55E status-success del IDEON Design System */
     /* Pantalla de los mockups (navegador, panel): oscura en los dos temas,
@@ -84,7 +90,7 @@
     --bg: var(--mist);
     --bg-deep: var(--mist-deep); /* el otro extremo del gradiente radial del body */
     --surface: var(--white);
-    --text: var(--void-900);
+    --text: var(--tinta);
     --text-muted: var(--lilac-ink);
     --accent: var(--magenta-500);
     --accent-hover: var(--magenta-600);
@@ -104,22 +110,22 @@
     --accent-solid: var(--magenta-600);
     --accent-solid-hover: var(--magenta-700);
 
-    --border: rgb(12 2 45 / 0.10);
-    --border-strong: rgb(12 2 45 / 0.18);
+    --border: rgb(var(--borde));
+    --border-strong: rgb(25 14 44 / 0.22);
     --focus: rgb(var(--accent));
 
     /* Vidrio: tarjetas y paneles sobre el fondo de partículas. */
     --glass: rgb(255 255 255 / 0.72);
     --glass-strong: rgb(255 255 255 / 0.92);
-    --glass-border: rgb(12 2 45 / 0.09);
+    --glass-border: rgb(var(--borde));
     /* Barra del header y menús desplegables. */
-    --chrome: rgb(247 245 252 / 0.82);
+    --chrome: rgb(251 248 244 / 0.85);
     --popover: rgb(255 255 255); /* opaco: con transparencia se lee el título de atrás */
     /* Sin sombra difusa en claro: sobre el fondo lavanda se leía como un
        halo violeta alrededor de las tarjetas (en oscuro no se nota). */
     --shadow-card: none;
     /* Partículas del fondo: canales RGB, el canvas les suma la opacidad. */
-    --particle: 161 0 194;
+    --particle: 162 28 175;
     --particle-alpha: 0.55;
     /* Franja del hero y bandas de sección. */
     --hero-band: rgb(255 255 255 / 0.55);
@@ -130,7 +136,7 @@
     --lamp-on: 240 170 0;
     --lamp-glow: var(--lamp-halo);
     --lamp-morph: 200 60 230;
-    --band: rgb(33 17 92 / 0.06);
+    --band: rgb(var(--mist-deep));
 
     /* ---- movimiento, también como token ---- */
     --ease-out: cubic-bezier(0, 0, 0.2, 1);
@@ -161,7 +167,7 @@
     --h2-track: -0.01em;
 
     --h3-size: clamp(1.3125rem, 1.45vw, 1.75rem);
-    --h3-track: 0em;
+    --h3-track: -0.01em;
 
     --body-size: clamp(1rem, 0.9rem + 0.35vw, 1.25rem);
 
@@ -218,8 +224,8 @@
     --glass: rgb(255 255 255 / 0.05);
     --glass-strong: rgb(255 255 255 / 0.10);
     --glass-border: rgb(255 255 255 / 0.10);
-    --chrome: rgb(12 2 45 / 0.85);
-    --popover: rgb(18 8 56);
+    --chrome: rgb(27 11 51 / 0.85);
+    --popover: rgb(42 22 80);
     --shadow-card: 0 26px 50px -22px rgb(0 0 0 / 0.75);
     --particle: 212 0 255;
     --particle-alpha: 0.75;
@@ -229,7 +235,7 @@
     --lamp-on: var(--lamp-yellow);
     --lamp-glow: 255 180 0;
     --lamp-morph: var(--lamp-pink);
-    --band: rgb(33 17 92 / 0.55);
+    --band: rgb(42 22 80 / 0.6);
   }
 
   /* Base que crece en pantallas grandes: 16px hasta 1280px, 18px a 1920px.
@@ -270,10 +276,11 @@
 
   /* Títulos del manual: Archivo 900 cursiva y ancha (112%). Sin mayúsculas:
      el manual las pide, pero en la web los títulos largos se volvían pesados
-     de leer, sobre todo en el celular (decisión 30/12/2026). */
+     de leer, sobre todo en el celular (decisión 30/12/2026). Solo h1 y h2:
+     los títulos de tarjeta (h3) van en Poppins, como pide la guía "web
+     profesional" de Celeste (la display solo en titulares). */
   h1,
   h2,
-  h3,
   .title-hero,
   .title-section {
     font-family: 'Archivo', 'Arial Black', sans-serif;
