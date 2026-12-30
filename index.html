@@ -21,6 +21,25 @@
     })();
   </script>
 
+  <!-- Meta Pixel Code (pedido de Celeste, 30/12/2026). Carga async: no
+       bloquea el render. El PageView de la carga lo manda este snippet; los de
+       la navegación interna (React Router, sin recarga) los manda
+       src/lib/analytics.ts desde App.tsx. -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1871610740649817');
+  fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code (el <noscript> del Pixel va al principio del
+       <body>: una <img> dentro del <head> es HTML inválido y Vite no compila) -->
+
   <!-- Primary Meta Tags -->
   <title>IDEON | Desarrollo web y software a medida.</title>
   <meta name="description" content="Diseñamos y desarrollamos páginas web, CRM, tiendas online y plataformas a medida para hacer crecer tu negocio. Conocé nuestros servicios." />
@@ -226,6 +245,10 @@
   </script>
 </head>
 <body class="font-sans">
+  <!-- Meta Pixel (sin JavaScript) -->
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1871610740649817&ev=PageView&noscript=1"
+  /></noscript>
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

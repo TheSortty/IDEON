@@ -18,6 +18,7 @@ import ParticleBackground from './components/ui/ParticleBackground';
 
 // Pages
 import { SITE_ROUTES } from './routes';
+import { trackPageView } from './lib/analytics';
 import NotFoundPage from './pages/NotFound/NotFoundPage';
 
 // El router no es quien elige el HTML: cada ruta llega del servidor ya
@@ -42,6 +43,25 @@ function ScrollOnNavigate() {
     }
     window.scrollTo(0, 0);
   }, [pathname, hash]);
+
+  return null;
+}
+
+/**
+ * PageView del Pixel en cada cambio de ruta. La carga inicial la cuenta el
+ * snippet de index.html; acá solo las navegaciones internas, que no recargan.
+ */
+function TrackPageViews() {
+  const { pathname } = useLocation();
+  const isFirstRender = useRef(true);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    trackPageView();
+  }, [pathname]);
 
   return null;
 }
@@ -76,6 +96,7 @@ function App() {
     <MotionConfig reducedMotion="user">
       <ThemeProvider>
         <ScrollOnNavigate />
+        <TrackPageViews />
         <ParticleBackground />
         <div className="bg-transparent text-content antialiased relative z-10">
           <a href="#contenido" className="skip-link no-underline">
