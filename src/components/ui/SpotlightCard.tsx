@@ -11,6 +11,8 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLElement> {
   /** Recurso D: número grande en contorno detrás del contenido ("01"). */
   number?: string;
   className?: string;
+  /** Clases del contenedor interno (por ejemplo, para que estire a todo el alto). */
+  contentClassName?: string;
   children?: React.ReactNode;
 }
 
@@ -32,6 +34,7 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
   texture,
   number,
   className,
+  contentClassName,
   children,
   onPointerMove,
   ...rest
@@ -67,7 +70,7 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
         {number}
       </span>
     ),
-    <div className="relative">{children}</div>,
+    <div className={cn('relative', contentClassName)}>{children}</div>,
   );
 };
 

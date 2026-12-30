@@ -24,13 +24,14 @@ const PlanCard: React.FC<{ plan: Plan }> = ({ plan }) => {
         'flex flex-col overflow-visible rounded-[18px] p-[clamp(28px,2.6vw,48px)]',
         featured && 'plan-featured border-2 border-transparent bg-surface-raised/70',
       )}
+      contentClassName="flex flex-1 flex-col"
     >
       {featured && (
         <span className="absolute -top-[15px] left-9 z-10 rounded-full bg-accent-solid px-4 py-1 text-[13px] font-bold text-accent-ink">
           {SERVICIOS.featuredBadge}
         </span>
       )}
-      <div className="flex h-full flex-col gap-[22px]">
+      <div className="flex flex-1 flex-col gap-[22px]">
         <span className="flex h-[52px] w-[52px] items-center justify-center rounded-[14px] border border-accent/35 bg-accent/15 text-accent">
           <Icon name={plan.icon} />
         </span>
