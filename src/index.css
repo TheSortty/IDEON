@@ -558,6 +558,18 @@
     animation: none;
   }
 
+  /* Única excepción: el slogan del Inicio ("Tu idea, nuestro desarrollo.")
+     conserva el degradado fucsia → violeta en movimiento, como el gesto
+     fuerte de esa pantalla (decisión 30/12/2026). No usar en otro lugar. */
+  .text-gradient-slogan {
+    background-image: linear-gradient(100deg, rgb(var(--accent-text)) 0%, rgb(var(--accent)) 30%,
+                      rgb(var(--accent-2)) 60%, rgb(var(--accent-text)) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
   /* CTA final: superficie oscura de marca con dos luces (magenta y azul).
      Es oscura también en el tema claro: el texto de adentro va siempre claro. */
   .cta-band {

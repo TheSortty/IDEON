@@ -29,7 +29,7 @@ const HomeHero: React.FC = () => {
               </span>
             ))}
             <span className="mask-line mt-[0.35em]" style={{ '--d': lines.length } as React.CSSProperties}>
-              <span className="text-gradient-pan animate-gradient-pan">{HERO.titleHighlight}</span>
+              <span className="text-gradient-slogan animate-gradient-pan">{HERO.titleHighlight}</span>
             </span>
           </h1>
           <p className="measure animate-rise text-[clamp(17px,1.35vw,22px)] leading-relaxed text-content-muted [animation-delay:350ms]">
