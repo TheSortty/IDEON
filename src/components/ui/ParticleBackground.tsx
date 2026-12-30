@@ -55,14 +55,20 @@ const ParticleBackground: React.FC = () => {
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
             const count = Math.max(24, Math.min(80, Math.round((width * height) / 18000)));
-            particles = Array.from({ length: count }, () => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                vx: (Math.random() - 0.5) * 0.3,
-                vy: (Math.random() - 0.5) * 0.3,
-                size: 1.4 + Math.random() * 1.8,
-                alpha: Math.min(1, baseAlpha * (0.75 + Math.random() * 0.5)),
-            }));
+            particles = Array.from({ length: count }, () => {
+                // Dirección al azar y una velocidad mínima: ninguna queda
+                // quieta. 0.25–0.65 px por cuadro ≈ 15–40 px/s a 60 fps.
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 0.25 + Math.random() * 0.4;
+                return {
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: 2 + Math.random() * 2,
+                    alpha: Math.min(1, baseAlpha * (0.75 + Math.random() * 0.5)),
+                };
+            });
         };
 
         const draw = () => {
