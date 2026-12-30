@@ -558,6 +558,33 @@
     animation: none;
   }
 
+}
+
+/* En components para que las utilidades de color (text-*, bg-*) las pisen. */
+@layer components {
+  /* Etiqueta y rayita del manual de marca (parte 3.4, 30/12/2026): la
+     etiqueta va arriba del título de sección y la rayita debajo. */
+  .etiqueta {
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(var(--accent-text));
+    margin: 0 0 14px;
+  }
+  .rayita {
+    display: block;
+    width: 40px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgb(var(--accent));
+    margin-top: 20px;
+  }
+}
+
+@layer utilities {
   /* Única excepción: el slogan del Inicio ("Tu idea, nuestro desarrollo.")
      conserva el degradado fucsia → violeta en movimiento, como el gesto
      fuerte de esa pantalla (decisión 30/12/2026). No usar en otro lugar. */

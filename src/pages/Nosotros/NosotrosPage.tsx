@@ -13,6 +13,7 @@ import { NOSOTROS, NOSOTROS_META, type TeamTone } from '../../constants/nosotros
 import { CASOS_META } from '../../constants/cases';
 import { cn } from '../../lib/cn';
 import { balancedGrid } from '../../lib/grid';
+import { Etiqueta, Rayita } from '../../components/ui/SectionLabel';
 
 const TONE: Record<TeamTone, string> = {
   magenta: 'team-magenta',
@@ -45,7 +46,9 @@ const NosotrosPage: React.FC = () => {
       <section id="equipo" className="!pt-10">
         <div className="container-site">
           <Reveal className="mb-10 max-w-[1100px]">
+            <Etiqueta>{NOSOTROS.teamLabel}</Etiqueta>
             <h2 className="font-extrabold text-content">{NOSOTROS.teamTitle}</h2>
+            <Rayita />
           </Reveal>
           <Reveal className={cn(balancedGrid(NOSOTROS.team.length, { max: 3 }), 'gap-6')}>
             {NOSOTROS.team.map((member) => (
@@ -77,7 +80,11 @@ const NosotrosPage: React.FC = () => {
       <section id="valores">
         <div className="container-site grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] items-start gap-14">
           <Reveal className="pinned-intro flex flex-col gap-4">
-            <h2 className="font-extrabold text-content">{NOSOTROS.valuesTitle}</h2>
+            <div>
+              <Etiqueta>{NOSOTROS.valuesLabel}</Etiqueta>
+              <h2 className="font-extrabold text-content">{NOSOTROS.valuesTitle}</h2>
+              <Rayita />
+            </div>
             <p className="text-lg leading-relaxed text-content-muted">{NOSOTROS.valuesText}</p>
           </Reveal>
           {/* Ventajas → recursos C + D (luz al cursor + texturas). */}
@@ -100,7 +107,11 @@ const NosotrosPage: React.FC = () => {
           <Reveal>
             <SpotlightCard className="plan-featured overflow-visible rounded-[18px] border-2 border-transparent bg-surface-raised/70 p-[clamp(28px,4vw,56px)]">
               <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-10">
-                <h2 className="text-h2 font-extrabold text-content">{NOSOTROS.historyTitle}</h2>
+                <div>
+                  <Etiqueta>{NOSOTROS.historyLabel}</Etiqueta>
+                  <h2 className="text-h2 font-extrabold text-content">{NOSOTROS.historyTitle}</h2>
+                  <Rayita />
+                </div>
                 <div className="flex flex-col gap-4">
                   {NOSOTROS.history.map((paragraph, i) => (
                     <p key={i} className="text-[clamp(17px,1.2vw,20px)] leading-[1.7] text-content-muted">
@@ -127,7 +138,9 @@ const NosotrosPage: React.FC = () => {
       <section id="convenios" className="!pt-6">
         <div className="container-site">
           <Reveal className="mb-7 max-w-[1100px]">
+            <Etiqueta>{NOSOTROS.partnersLabel}</Etiqueta>
             <h2 className="text-h2 font-extrabold text-content">{NOSOTROS.partnersTitle}</h2>
+            <Rayita />
           </Reveal>
           <Reveal>
             <SpotlightCard className="rounded-[18px] p-[clamp(28px,4vw,44px)]">

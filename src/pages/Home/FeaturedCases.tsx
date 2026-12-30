@@ -8,6 +8,7 @@ import { NAV_ITEMS } from '../../constants/navigation';
 import { isLivePath, resolveNav } from '../../routes';
 import { usePointerGlow } from '../../hooks/usePointerGlow';
 import { cn } from '../../lib/cn';
+import { Etiqueta, Rayita } from '../../components/ui/SectionLabel';
 
 const cardBase =
   'case-card glow-card tilt case-themed flex h-full flex-col justify-end rounded-[18px] border border-[var(--c-line)] p-[clamp(22px,2.4vw,36px)] text-left no-underline';
@@ -100,7 +101,9 @@ const FeaturedCases: React.FC = () => {
       <div className="container-site">
         <Reveal className="section-head">
           <div>
+            <Etiqueta>{CASES.label}</Etiqueta>
             <h2 className="title-section max-w-[14ch] text-content">{CASES.title}</h2>
+            <Rayita />
           </div>
           {casosLive && casos && (
             <div className="min-[900px]:justify-self-end">

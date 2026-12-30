@@ -9,6 +9,7 @@ import { WhatsAppIcon } from '../../components/ui/SocialIcons';
 import { CONTACTO, CONTACTO_META } from '../../constants/contacto';
 import { whatsappUrl } from '../../constants/contact';
 import { submitLead } from '../../lib/web3forms';
+import { Etiqueta, Rayita } from '../../components/ui/SectionLabel';
 
 /** Lo que el cotizador le pasa al formulario ("Prefiero que me escriban"). */
 export interface ContactPrefill {
@@ -124,6 +125,7 @@ const ContactoPage: React.FC = () => {
             </ul>
 
             <SpotlightCard className="plan-featured animate-rise overflow-visible rounded-[18px] border-2 border-transparent bg-surface-raised/70 p-7 [animation-delay:550ms]">
+              <Etiqueta>{CONTACTO.nextLabel}</Etiqueta>
               <h2 className="text-xl font-extrabold text-content">{CONTACTO.nextTitle}</h2>
               <ol className="m-0 mt-3.5 flex list-none flex-col gap-3 p-0 text-[clamp(15px,1.05vw,18px)] leading-normal text-content-muted">
                 {CONTACTO.nextSteps.map((step, i) => (

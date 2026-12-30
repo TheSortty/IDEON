@@ -31,6 +31,7 @@ export const NOSOTROS = {
     { id: 'historia', label: 'Historia' },
     { id: 'convenios', label: 'Convenios' },
   ],
+  teamLabel: 'El equipo',
   teamTitle: 'Las personas detrás de cada proyecto',
   team: [
     {
@@ -58,6 +59,7 @@ export const NOSOTROS = {
       tone: 'blue',
     },
   ] satisfies TeamMember[],
+  valuesLabel: 'Nuestros valores',
   valuesTitle: 'Lo que no negociamos',
   valuesText: 'Elegimos trabajar de la forma en que nos gustaría que nos trabajen como clientes.',
   values: [
@@ -66,6 +68,7 @@ export const NOSOTROS = {
     { icon: 'users', title: 'Cercanía', description: 'Hablás con quienes hacen tu proyecto, no con un intermediario.' },
     { icon: 'trendUp', title: 'Resultados', description: 'Una web vale por los clientes que trae, no por lo linda que es.' },
   ] satisfies IconCard[],
+  historyLabel: 'Nuestra historia',
   historyTitle: 'Por qué existe IDEON',
   // Texto de origen (corrección del 09/11/2026). Cada párrafo es una lista
   // de tramos: los que tienen `highlight` van en cursiva con el degradado.
@@ -88,6 +91,7 @@ export const NOSOTROS = {
       },
     ],
   ] satisfies { text: string; highlight?: boolean }[][],
+  partnersLabel: 'Aliados',
   partnersTitle: 'Trabajamos con aliados para ir más lejos',
   partner: {
     name: 'SIRO',

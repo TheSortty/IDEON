@@ -2,6 +2,7 @@ import React from 'react';
 import Reveal from '../../components/ui/Reveal';
 import SpotlightCard from '../../components/ui/SpotlightCard';
 import { ADVANTAGES, type AdvantageIcon } from '../../constants/home';
+import { Etiqueta, Rayita } from '../../components/ui/SectionLabel';
 
 const iconProps = {
   width: 24,
@@ -56,6 +57,7 @@ const AdvantagesSection: React.FC = () => {
       <div className="container-site">
         <Reveal className="section-head">
           <div>
+            <Etiqueta>{ADVANTAGES.label}</Etiqueta>
             <h2 className="title-section text-content">
               {before}
               <span className="text-gradient">{first}</span>
@@ -63,6 +65,7 @@ const AdvantagesSection: React.FC = () => {
               <span className="text-gradient">{second}</span>
               {after}
             </h2>
+            <Rayita />
           </div>
           <p className="measure text-[clamp(17px,1.35vw,22px)] leading-relaxed text-content-muted">{ADVANTAGES.support}</p>
         </Reveal>

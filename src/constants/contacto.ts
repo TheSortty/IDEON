@@ -21,6 +21,7 @@ export const CONTACTO = {
     { icon: 'calendar', label: 'Horario', value: 'Lunes a sábado, 9 a 22:30 h' },
     { icon: 'target', label: 'Ubicación', value: 'Ciudad de Mendoza · trabajamos con todo el país' },
   ] as const,
+  nextLabel: 'Próximos pasos',
   nextTitle: '¿Qué pasa después?',
   nextSteps: [
     'Te respondemos en el horario de atención.',

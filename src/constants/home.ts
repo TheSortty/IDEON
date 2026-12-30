@@ -23,6 +23,7 @@ export const HERO = {
 } as const;
 
 export const PROCESS = {
+  label: 'Cómo trabajamos',
   titleStart: 'De la idea al sistema completo,',
   titleHighlight: 'en 4 pasos.',
   faqLink: 'Preguntas frecuentes',
@@ -37,6 +38,7 @@ export const PROCESS = {
 export type AdvantageIcon = 'propiedad' | 'cotizacion' | 'permanencia' | 'pauta';
 
 export const ADVANTAGES = {
+  label: 'Por qué IDEON',
   // "Nos caracteriza la [claridad] y [transparencia]."
   title: ['Nos caracteriza la ', 'claridad', ' y ', 'transparencia', '.'],
   // Texto de apoyo del encabezado: es el mismo de "Lo que no negociamos" en
@@ -71,7 +73,8 @@ export const ADVANTAGES = {
 } as const;
 
 export const SERVICES_PROMO = {
-  title: 'Un aliado tecnológico para digitalizar todo lo que tu negocio necesita.',
+  label: 'Lo que hacemos',
+  title: 'Un solo equipo para digitalizar todo lo que tu negocio necesita.',
   subtitle: 'Conocé nuestros planes y servicios.',
   cta: 'Ver planes y servicios',
   // Mientras /servicios/ no esté publicada, el botón lleva a WhatsApp.
@@ -97,6 +100,7 @@ export interface FeaturedCase {
 }
 
 export const CASES = {
+  label: 'Casos',
   title: 'Conocé nuestros trabajos destacados',
   cta: 'Ver proyectos',
   upcomingBadge: 'Próximamente',

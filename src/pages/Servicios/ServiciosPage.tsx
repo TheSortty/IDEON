@@ -15,6 +15,7 @@ import { COTIZAR } from '../../constants/navigation';
 import { isLivePath } from '../../routes';
 import { cn } from '../../lib/cn';
 import { balancedGrid } from '../../lib/grid';
+import { Etiqueta, Rayita } from '../../components/ui/SectionLabel';
 
 const PlanCard: React.FC<{ plan: Plan }> = ({ plan }) => {
   const featured = plan.featured === true;
@@ -115,7 +116,9 @@ const ServiciosPage: React.FC = () => {
       <section id="servicios">
         <div className="container-site">
           <Reveal className="mb-12">
+            <Etiqueta>{SERVICIOS.linesLabel}</Etiqueta>
             <h2 className="title-section text-content">{SERVICIOS.linesTitle}</h2>
+            <Rayita />
           </Reveal>
           {/* Tarjetas grandes: título y desglose arriba (se entiende qué
               incluye cada servicio antes de entrar) y la ilustración abajo,
@@ -155,14 +158,18 @@ const ServiciosPage: React.FC = () => {
       <section id="cotizacion">
         <div className="container-site grid grid-cols-1 items-center gap-x-16 gap-y-10 min-[1000px]:grid-cols-2">
           <Reveal className="flex flex-col gap-[18px]">
-            <h2 className="font-extrabold text-content">{SERVICIOS.quoteTitle}</h2>
+            <div>
+              <Etiqueta>{SERVICIOS.quoteLabel}</Etiqueta>
+              <h2 className="font-extrabold text-content">{SERVICIOS.quoteTitle}</h2>
+              <Rayita />
+            </div>
             <QuoteButton className="self-start">{SERVICIOS.quoteCta}</QuoteButton>
           </Reveal>
           <NumberedSteps steps={SERVICIOS.quoteSteps} />
         </div>
       </section>
 
-      <CtaBand title={SERVICIOS.ctaTitle} text={SERVICIOS.ctaText} className="pb-[120px] pt-6">
+      <CtaBand label={SERVICIOS.ctaLabel} title={SERVICIOS.ctaTitle} text={SERVICIOS.ctaText} className="pb-[120px] pt-6">
         <QuoteButton variant="light" size="lg">
           {isLivePath(COTIZAR.path) ? SERVICIOS.ctaButton : SERVICIOS.ctaButtonFallback}
         </QuoteButton>

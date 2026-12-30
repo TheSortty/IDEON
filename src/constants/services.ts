@@ -119,8 +119,10 @@ export const SERVICIOS = {
     { icon: 'key', title: 'Todo a tu nombre', description: 'Código, dominio y accesos' },
     { icon: 'unlock', title: 'Sin permanencia', description: 'Mantenimiento opcional' },
   ] satisfies IconCard[],
+  linesLabel: 'Lo que ofrecemos',
   linesTitle: 'Servicios',
   linesCta: 'Ver servicio',
+  quoteLabel: 'Cómo cotizamos',
   quoteTitle: 'Cotizamos el proyecto en base a tus necesidades',
   quoteCta: 'Empezar cotización',
   quoteSteps: [
@@ -128,6 +130,7 @@ export const SERVICIOS = {
     { title: 'Definimos el alcance', description: 'Qué incluye, qué no, y en cuántas etapas se entrega.' },
     { title: 'Recibís tu propuesta', description: 'Alcance, plazos y precio, por escrito.' },
   ] satisfies Step[],
+  ctaLabel: 'Tipos de proyecto',
   ctaTitle: '¿No sabés qué tipo de proyecto necesitás?',
   ctaText: 'El cotizador te guía en cinco pasos y te recomienda por dónde empezar.',
   // Mientras no exista /cotizar/, el botón abre el formulario de contacto.

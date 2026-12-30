@@ -4,6 +4,7 @@ import Reveal from '../../components/ui/Reveal';
 import { PROCESS } from '../../constants/home';
 import { NAV_ITEMS } from '../../constants/navigation';
 import { resolveNav } from '../../routes';
+import { Etiqueta, Rayita } from '../../components/ui/SectionLabel';
 
 /**
  * Proceso en 4 pasos: tarjetas apiladas (sticky) que se superponen al bajar,
@@ -19,9 +20,13 @@ const ProcessSection: React.FC = () => {
       <div className="container-site">
         {/* Título a todo el ancho (1 o 2 líneas), con el link debajo. */}
         <Reveal className="mb-[clamp(40px,5vw,80px)] flex flex-col gap-5">
-          <h2 className="title-section text-content">
-            {PROCESS.titleStart} <span className="text-gradient">{PROCESS.titleHighlight}</span>
-          </h2>
+          <div>
+            <Etiqueta>{PROCESS.label}</Etiqueta>
+            <h2 className="title-section text-content">
+              {PROCESS.titleStart} <span className="text-gradient">{PROCESS.titleHighlight}</span>
+            </h2>
+            <Rayita />
+          </div>
           {faqHref && (
             <div>
               <AppLink
