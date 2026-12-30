@@ -25,7 +25,7 @@ const ScrollChrome: React.FC = () => {
     <>
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-accent to-accent-2"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-accent"
         style={{ scaleX: scrollYProgress }}
       />
       <AnimatePresence>

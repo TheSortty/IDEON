@@ -234,7 +234,7 @@ const CotizarPage: React.FC = () => {
                     key={n}
                     className={cn(
                       'h-1.5 flex-1 rounded-full transition-colors duration-long',
-                      n <= step ? 'bg-gradient-to-r from-accent to-accent-2' : 'bg-content/15',
+                      n <= step ? 'bg-accent' : 'bg-content/15',
                     )}
                   />
                 ))}

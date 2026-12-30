@@ -236,7 +236,7 @@ const WebTypesCarousel: React.FC<{ types: readonly WebType[] }> = ({ types }) =>
               key={type.tab}
               className={cn(
                 'h-2 rounded-full transition-[width,background-color] duration-long ease-emphasis',
-                i === index ? 'w-[34px] bg-gradient-to-r from-accent to-accent-2' : 'w-2 bg-content/20',
+                i === index ? 'w-[34px] bg-accent' : 'w-2 bg-content/20',
               )}
             />
           ))}
