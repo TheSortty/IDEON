@@ -52,7 +52,8 @@ module.exports = {
                 'theme': 'var(--dur-theme)',
             },
             fontFamily: {
-                sans: ['Inter', 'sans-serif'],
+                sans: ['Poppins', 'Segoe UI', 'Arial', 'sans-serif'],
+                title: ['Archivo', 'Arial Black', 'sans-serif'],
             },
             // Los roles tipográficos, apuntando a las custom properties de
             // src/index.css. Los h1/h2/h3 ya los toman por la regla base; esto

@@ -2,27 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
-/* La misma Inter que venía de Google Fonts (v20, variable 400-900), ahora
-   servida desde public/fonts/. No cambia nada visual: saca el request
-   bloqueante a un tercero, elimina el FOUT y mejora el LCP.
-   Se conservan los unicode-range de Google para que latin-ext solo se baje si
-   la página realmente usa alguno de esos caracteres — en castellano, nunca. */
+/* Letras del manual de marca (Celeste, 28/11/2026): Archivo 900 cursiva para
+   los títulos y Poppins para los textos y el logo. Servidas desde
+   public/fonts/ (sin request a Google en la carga). Solo el subset latin: en
+   castellano alcanza. Archivo es variable en ancho: el manual la usa al 112%. */
 @font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400 900;
+  font-family: 'Archivo';
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 62% 125%;
   font-display: swap;
-  src: url('/fonts/inter-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url('/fonts/archivo-900-italic-latin.woff2') format('woff2');
 }
-
 @font-face {
-  font-family: 'Inter';
+  font-family: 'Poppins';
   font-style: normal;
-  font-weight: 400 900;
+  font-weight: 400;
   font-display: swap;
-  src: url('/fonts/inter-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url('/fonts/poppins-400-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/poppins-600-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/poppins-700-latin.woff2') format('woff2');
 }
 
 @layer base {
@@ -141,16 +152,16 @@
     /* Escala del diseño de Celeste (site.css: .h1 .h2 .h3). */
     /* Escala agrandada con el contenedor ancho (28/11/2026): con 1680px de
        contenido, los títulos de 70/48px quedaban chicos. */
-    --h1-size: clamp(2.5rem, 5.6vw, 6.25rem);
+    --h1-size: clamp(2rem, 4.2vw, 4.75rem);
     --h1-line: 0.98;
-    --h1-track: -0.03em;
+    --h1-track: -0.01em;
 
-    --h2-size: clamp(2.125rem, 4.2vw, 4.5rem);
+    --h2-size: clamp(1.75rem, 3.2vw, 3.5rem);
     --h2-line: 1;
-    --h2-track: -0.03em;
+    --h2-track: -0.01em;
 
     --h3-size: clamp(1.3125rem, 1.45vw, 1.75rem);
-    --h3-track: -0.015em;
+    --h3-track: 0em;
 
     --body-size: clamp(1rem, 0.9rem + 0.35vw, 1.25rem);
 
@@ -173,10 +184,10 @@
     --gutter: clamp(16px, 3.2vw, 48px);
 
     /* Títulos fluidos del rediseño de ancho. */
-    --title-section: clamp(34px, 4.6vw, 76px);
-    --title-hero: clamp(40px, 6.4vw, 108px);
-    --title-line: 0.95;
-    --title-track: -0.03em;
+    --title-section: clamp(28px, 3.6vw, 60px);
+    --title-hero: clamp(32px, 4.8vw, 84px);
+    --title-line: 1.02;
+    --title-track: -0.01em;
 
     /* Escala de espaciado cerrada. Coincide con los pasos de Tailwind que ya
        se usan (1 2 3 4 6 8 12 16 24 32), así que en el JSX se escriben como
@@ -255,6 +266,19 @@
   h2,
   h3 {
     text-wrap: balance;
+  }
+
+  /* Títulos del manual: Archivo 900 cursiva, ancha (112%) y en mayúsculas. */
+  h1,
+  h2,
+  h3,
+  .title-hero,
+  .title-section {
+    font-family: 'Archivo', 'Arial Black', sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    font-stretch: 112%;
+    text-transform: uppercase;
   }
 
   p {

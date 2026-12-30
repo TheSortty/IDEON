@@ -48,7 +48,7 @@ const Logo: React.FC<{ className?: string }> = ({ className }) => (
     to="/"
     aria-label="IDEON, ir al inicio"
     className={cn(
-      'font-black tracking-[-0.02em] text-content no-underline transition-[letter-spacing] duration-long ease-emphasis',
+      'font-bold tracking-[-0.01em] text-content no-underline transition-[letter-spacing] duration-long ease-emphasis',
       'hover:tracking-[0.01em]',
       className,
     )}

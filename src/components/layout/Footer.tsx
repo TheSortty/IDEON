@@ -31,7 +31,7 @@ const Footer: React.FC = () => {
             <Link
               to="/"
               aria-label="IDEON, ir al inicio"
-              className="self-start text-[32px] font-black tracking-[-0.02em] text-content no-underline"
+              className="self-start text-[32px] font-bold tracking-[-0.01em] text-content no-underline"
             >
               IDE<span className="text-accent">ON</span>
             </Link>
