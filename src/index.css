@@ -268,7 +268,9 @@
     text-wrap: balance;
   }
 
-  /* Títulos del manual: Archivo 900 cursiva, ancha (112%) y en mayúsculas. */
+  /* Títulos del manual: Archivo 900 cursiva y ancha (112%). Sin mayúsculas:
+     el manual las pide, pero en la web los títulos largos se volvían pesados
+     de leer, sobre todo en el celular (decisión 30/12/2026). */
   h1,
   h2,
   h3,
@@ -278,7 +280,6 @@
     font-style: italic;
     font-weight: 900;
     font-stretch: 112%;
-    text-transform: uppercase;
   }
 
   p {
